@@ -579,12 +579,12 @@ function previewBubble(o){
     ${(o.info.note||"").trim()?`<div class="g">หมายเหตุ: ${o.info.note.trim()}</div>`:""}</div></div>`;
 }
 /* ขอสิทธิ์ส่งข้อความในแชต ถ้าลูกค้ายังไม่เคยอนุญาต */
-async function ensureSend(){ try{ if(!liff.permission) return true; let p=await liff.permission.query("chat_message.write"); if(p.state==="prompt"){ await liff.permission.requestAll(); p=await liff.permission.query("chat_message.write"); } if(p.state==="granted") return true; if(!sessionStorage.getItem("onnieTokFix")){ sessionStorage.setItem("onnieTokFix","1"); saveCart(); Object.keys(localStorage).filter(k=>/^LIFF_STORE/.test(k)).forEach(k=>localStorage.removeItem(k)); location.reload(); return false; } }catch(e){} return true; }
+async function ensureSend(){ try{ if(!liff.permission) return true; let p=await liff.permission.query("chat_message.write"); if(p.state==="prompt"){ await liff.permission.requestAll(); p=await liff.permission.query("chat_message.write"); } return p.state==="granted"; }catch(e){ return true; } }
 async function send(){
   const o=orderData();
   if(liffReady && liff.isInClient()){
     const btn=$("#sendBtn"); if(btn){ btn.disabled=true; btn.textContent="กำลังส่งออเดอร์…"; }
-    if(!(await ensureSend())) return;
+    const canSend=await ensureSend();
     let txt=null;
     try{
       if(CONFIG.api && !CONFIG.api.startsWith("__")){
@@ -597,13 +597,14 @@ async function send(){
         o.no=j.no; o.t={...o.t,sub:j.subtotal,disc:j.discount,total:j.total}; o.method=j.method;
         txt={type:"text",text:`ยืนยันออเดอร์ #${j.no} ยอด ฿${j.total} ชำระด้วย QR และส่งสลิปเพื่อเริ่มการสั่งซื้อ`};
       }
+      if(!canSend && o.no) throw new Error("no-chat-permission");
       await liff.sendMessages(txt?[flexOf(o),txt]:[flexOf(o)]);
       cart=[]; info={}; freeSw=null; clearCart(); liff.closeWindow(); return;
     }catch(err){
       if(o.no){ /* ออเดอร์เข้าร้านแล้ว แต่ส่งข้อความเข้าแชตไม่ได้ → ให้ลูกค้ากดส่งเลขออเดอร์เอง ร้านจะตอบ QR */
         cart=[]; info={}; freeSw=null; clearCart(); render();
         const msg=encodeURIComponent(`#${o.no} ขอ QR ชำระเงิน`);
-        openSheet(`<h2>รับออเดอร์ #${o.no} แล้ว ✅</h2><div class="note">ยอดชำระ ${baht(o.t.total)}<br>กดปุ่มด้านล่าง แล้วกด <b>ส่ง</b> ในแชต ร้านจะส่ง QR ชำระเงินให้ทันที</div><a class="primary" href="https://line.me/R/oaMessage/${CONFIG.oaId}/?${msg}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">💬 ขอ QR ชำระเงินในแชต</a>`);
+        openSheet(`<h2>รับออเดอร์ #${o.no} แล้ว ✅</h2><div class="note">ยอดชำระ <b>${baht(o.t.total)}</b> · สแกน QR นี้เพื่อจ่าย (กดค้างที่รูปเพื่อบันทึก แล้วเปิดแอปธนาคารสแกนจากรูป)</div><img src="${CONFIG.api}/qr/${o.no}.png" alt="QR ชำระเงิน" style="display:block;width:100%;max-width:320px;margin:10px auto;border-radius:14px;background:#fff"><div class="note">โอนแล้ว ส่งสลิปในแชตร้านได้เลย กดปุ่มด้านล่างเพื่อเปิดแชต</div><a class="primary" href="https://line.me/R/oaMessage/${CONFIG.oaId}/?${msg}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">💬 เปิดแชตร้าน ส่งสลิป</a>`);
         return;
       }
       openSheet(`<h2>ส่งคำสั่งซื้อไม่สำเร็จ</h2><div class="note">${err.message||err}</div><div class="note">ลองกดสั่งอีกครั้ง หรือปิดหน้านี้แล้วเปิดใหม่จากเมนูในแชต อรนี่คอฟฟี ขนส่ง</div><button class="primary" id="retryBtn">กลับไปที่ตะกร้า</button>`);
