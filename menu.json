@@ -1,22 +1,36 @@
 {
- "updated": "2026-12-20T07:30:00.000Z",
+ "updated": "2026-12-20T08:25:15.143Z",
  "cats": [
   {
-   "id": "soda",
-   "name": "โซดา",
+   "id": "americano",
+   "name": "อเมริกาโน่",
    "temps": [
+    "hot",
     "iced"
    ],
-   "toppings": [
-    [
-     "ช็อต",
-     15
-    ],
-    [
-     "บุก",
-     10
-    ]
-   ]
+   "toppings": [],
+   "desc": "เมล็ดอาราบิก้าเชียงรายผสมโรบัสต้า · คั่วกลางค่อนเข้ม"
+  },
+  {
+   "id": "milkcoffee",
+   "name": "กาแฟนม",
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "toppings": [],
+   "desc": "เมล็ดอาราบิก้าเชียงรายผสมโรบัสต้า · คั่วกลางค่อนเข้ม"
+  },
+  {
+   "id": "matcha",
+   "name": "มัจฉะ",
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "toppings": []
   },
   {
    "id": "tea",
@@ -89,174 +103,271 @@
    ]
   },
   {
-   "id": "matcha",
-   "name": "มัจฉะ",
+   "id": "soda",
+   "name": "โซดา",
    "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "toppings": []
-  },
-  {
-   "id": "milkcoffee",
-   "name": "กาแฟนม",
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "toppings": [],
-   "desc": "เมล็ดอาราบิก้าเชียงรายผสมโรบัสต้า · คั่วกลางค่อนเข้ม"
-  },
-  {
-   "id": "americano",
-   "name": "อเมริกาโน่",
-   "temps": [
-    "hot",
     "iced"
    ],
-   "toppings": [],
-   "desc": "เมล็ดอาราบิก้าเชียงรายผสมโรบัสต้า · คั่วกลางค่อนเข้ม"
+   "toppings": [
+    [
+     "ช็อต",
+     15
+    ],
+    [
+     "บุก",
+     10
+    ]
+   ]
   }
  ],
  "items": [
   {
-   "id": "strawberry-soda",
-   "cat": "soda",
-   "name": "สตอเบอร์รี่โซดา",
-   "en": "Strawberry Soda",
+   "id": "americano",
+   "cat": "americano",
+   "name": "อเมริกาโน่",
+   "en": "Americano",
    "price": 40,
    "temps": [
+    "hot",
     "iced"
    ],
-   "image": "strawberry-soda.jpg",
+   "image": "americano.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "blueberry-soda",
-   "cat": "soda",
-   "name": "บลูเบอร์รี่โซดา",
-   "en": "Blueberry Soda",
-   "price": 40,
-   "temps": [
-    "iced"
-   ],
-   "image": "blueberry-soda.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "lychee-soda",
-   "cat": "soda",
-   "name": "ลิ้นจี่โซดา",
-   "en": "Lychee Soda",
-   "price": 40,
-   "temps": [
-    "iced"
-   ],
-   "image": "lychee-soda.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "orange-soda",
-   "cat": "soda",
-   "name": "ส้มโซดา",
-   "en": "Orange Soda",
-   "price": 40,
-   "temps": [
-    "iced"
-   ],
-   "image": "orange-soda.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "peach-soda",
-   "cat": "soda",
-   "name": "พีชโซดา",
-   "en": "Peach Soda",
-   "price": 40,
-   "temps": [
-    "iced"
-   ],
-   "image": "peach-soda.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "blue-hawaii-soda",
-   "cat": "soda",
-   "name": "บลูฮาวายโซดา",
-   "en": "Blue Hawaii Soda",
-   "price": 40,
-   "temps": [
-    "iced"
-   ],
-   "image": "blue-hawaii-soda.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "plum-honey-soda",
-   "cat": "soda",
-   "name": "บ๊วยน้ำผึ้งโซดา",
-   "en": "Plum Honey Soda",
+   "id": "honey-americano",
+   "cat": "americano",
+   "name": "อเมริกาโน่น้ำผึ้ง",
+   "en": "Honey Americano",
    "price": 45,
    "temps": [
+    "hot",
     "iced"
    ],
-   "image": "plum-honey-soda.jpg",
+   "image": "honey-americano.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "honey-lime-soda",
-   "cat": "soda",
-   "name": "น้ำผึ้งมะนาวโซดา",
-   "en": "Honey Lime Soda",
-   "price": 45,
+   "id": "honey-lime-americano",
+   "cat": "americano",
+   "name": "อเมริกาโน่น้ำผึ้งมะนาว",
+   "en": "Honey Lime Americano",
+   "price": 50,
    "temps": [
+    "hot",
     "iced"
    ],
-   "image": "honey-lime-soda.jpg",
+   "image": "honey-lime-americano.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "lemon-strawberry-soda",
-   "cat": "soda",
-   "name": "เลม่อนสตอเบอร์รี่โซดา",
-   "en": "Lemon Strawberry Soda",
-   "price": 45,
+   "id": "orange-americano",
+   "cat": "americano",
+   "name": "อเมริกาโน่ส้ม",
+   "en": "Orange Americano",
+   "price": 50,
    "temps": [
+    "hot",
     "iced"
    ],
-   "image": "lemon-strawberry-soda.jpg",
+   "image": "orange-americano.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "honey-lemon-soda",
-   "cat": "soda",
-   "name": "ฮันนี่เลม่อนโซดา",
-   "en": "Honey Lemon Soda",
-   "price": 45,
+   "id": "coconut-americano",
+   "cat": "americano",
+   "name": "อเมริกาโน่มะพร้าว",
+   "en": "Coconut Americano",
+   "price": 50,
    "temps": [
+    "hot",
     "iced"
    ],
-   "image": "honey-lemon-soda.jpg",
+   "image": "coconut-americano.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "espresso",
+   "cat": "milkcoffee",
+   "name": "เอสเปรสโซ่",
+   "en": "Espresso",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "espresso.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "latte",
+   "cat": "milkcoffee",
+   "name": "ลาเต้",
+   "en": "Latte",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "latte.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "cappuccino",
+   "cat": "milkcoffee",
+   "name": "คาปูชิโน่",
+   "en": "Cappuccino",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "cappuccino.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "mocha",
+   "cat": "milkcoffee",
+   "name": "มอคค่า",
+   "en": "Mocha",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "mocha.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "caramel-macchiato",
+   "cat": "milkcoffee",
+   "name": "คาราเมลมัคคิอาโต",
+   "en": "Caramel Macchiato",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "caramel-macchiato.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "pure-matcha",
+   "cat": "matcha",
+   "name": "เพียวมัจฉะ",
+   "en": "Pure Matcha",
+   "price": 45,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "pure-matcha.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "honey-matcha",
+   "cat": "matcha",
+   "name": "มัจฉะน้ำผึ้ง",
+   "en": "Honey Matcha",
+   "price": 50,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "honey-matcha.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "honey-lime-matcha",
+   "cat": "matcha",
+   "name": "มัจฉะน้ำผึ้งมะนาว",
+   "en": "Honey Lime Matcha",
+   "price": 55,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "honey-lime-matcha.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "matcha-latte",
+   "cat": "matcha",
+   "name": "มัจฉะลาเต้",
+   "en": "Matcha Latte",
+   "price": 65,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "matcha-latte.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "strawberry-matcha",
+   "cat": "matcha",
+   "name": "มัจฉะสตรอว์เบอร์รี่",
+   "en": "Strawberry Matcha",
+   "price": 65,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "strawberry-matcha.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "coconut-matcha",
+   "cat": "matcha",
+   "name": "มัจฉะน้ำมะพร้าวสด",
+   "en": "Coconut Water Matcha",
+   "price": 65,
+   "temps": [
+    "hot",
+    "iced",
+    "blend"
+   ],
+   "image": "coconut-matcha.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
@@ -466,252 +577,141 @@
    "hidden": false
   },
   {
-   "id": "pure-matcha",
-   "cat": "matcha",
-   "name": "เพียวมัจฉะ",
-   "en": "Pure Matcha",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "pure-matcha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "honey-matcha",
-   "cat": "matcha",
-   "name": "มัจฉะน้ำผึ้ง",
-   "en": "Honey Matcha",
-   "price": 50,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "honey-matcha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "honey-lime-matcha",
-   "cat": "matcha",
-   "name": "มัจฉะน้ำผึ้งมะนาว",
-   "en": "Honey Lime Matcha",
-   "price": 55,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "honey-lime-matcha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "matcha-latte",
-   "cat": "matcha",
-   "name": "มัจฉะลาเต้",
-   "en": "Matcha Latte",
-   "price": 65,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "matcha-latte.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "strawberry-matcha",
-   "cat": "matcha",
-   "name": "มัจฉะสตรอว์เบอร์รี่",
-   "en": "Strawberry Matcha",
-   "price": 65,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "strawberry-matcha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "coconut-matcha",
-   "cat": "matcha",
-   "name": "มัจฉะน้ำมะพร้าวสด",
-   "en": "Coconut Water Matcha",
-   "price": 65,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "coconut-matcha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "espresso",
-   "cat": "milkcoffee",
-   "name": "เอสเปรสโซ่",
-   "en": "Espresso",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "espresso.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "latte",
-   "cat": "milkcoffee",
-   "name": "ลาเต้",
-   "en": "Latte",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "latte.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "cappuccino",
-   "cat": "milkcoffee",
-   "name": "คาปูชิโน่",
-   "en": "Cappuccino",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "cappuccino.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "mocha",
-   "cat": "milkcoffee",
-   "name": "มอคค่า",
-   "en": "Mocha",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "mocha.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "caramel-macchiato",
-   "cat": "milkcoffee",
-   "name": "คาราเมลมัคคิอาโต",
-   "en": "Caramel Macchiato",
-   "price": 45,
-   "temps": [
-    "hot",
-    "iced",
-    "blend"
-   ],
-   "image": "caramel-macchiato.jpg",
-   "best": false,
-   "soldout": false,
-   "hidden": false
-  },
-  {
-   "id": "americano",
-   "cat": "americano",
-   "name": "อเมริกาโน่",
-   "en": "Americano",
+   "id": "strawberry-soda",
+   "cat": "soda",
+   "name": "สตอเบอร์รี่โซดา",
+   "en": "Strawberry Soda",
    "price": 40,
    "temps": [
-    "hot",
     "iced"
    ],
-   "image": "americano.jpg",
+   "image": "strawberry-soda.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "honey-americano",
-   "cat": "americano",
-   "name": "อเมริกาโน่น้ำผึ้ง",
-   "en": "Honey Americano",
+   "id": "blueberry-soda",
+   "cat": "soda",
+   "name": "บลูเบอร์รี่โซดา",
+   "en": "Blueberry Soda",
+   "price": 40,
+   "temps": [
+    "iced"
+   ],
+   "image": "blueberry-soda.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "lychee-soda",
+   "cat": "soda",
+   "name": "ลิ้นจี่โซดา",
+   "en": "Lychee Soda",
+   "price": 40,
+   "temps": [
+    "iced"
+   ],
+   "image": "lychee-soda.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "orange-soda",
+   "cat": "soda",
+   "name": "ส้มโซดา",
+   "en": "Orange Soda",
+   "price": 40,
+   "temps": [
+    "iced"
+   ],
+   "image": "orange-soda.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "peach-soda",
+   "cat": "soda",
+   "name": "พีชโซดา",
+   "en": "Peach Soda",
+   "price": 40,
+   "temps": [
+    "iced"
+   ],
+   "image": "peach-soda.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "blue-hawaii-soda",
+   "cat": "soda",
+   "name": "บลูฮาวายโซดา",
+   "en": "Blue Hawaii Soda",
+   "price": 40,
+   "temps": [
+    "iced"
+   ],
+   "image": "blue-hawaii-soda.jpg",
+   "best": false,
+   "soldout": false,
+   "hidden": false
+  },
+  {
+   "id": "plum-honey-soda",
+   "cat": "soda",
+   "name": "บ๊วยน้ำผึ้งโซดา",
+   "en": "Plum Honey Soda",
    "price": 45,
    "temps": [
-    "hot",
     "iced"
    ],
-   "image": "honey-americano.jpg",
+   "image": "plum-honey-soda.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "honey-lime-americano",
-   "cat": "americano",
-   "name": "อเมริกาโน่น้ำผึ้งมะนาว",
-   "en": "Honey Lime Americano",
-   "price": 50,
+   "id": "honey-lime-soda",
+   "cat": "soda",
+   "name": "น้ำผึ้งมะนาวโซดา",
+   "en": "Honey Lime Soda",
+   "price": 45,
    "temps": [
-    "hot",
     "iced"
    ],
-   "image": "honey-lime-americano.jpg",
+   "image": "honey-lime-soda.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "orange-americano",
-   "cat": "americano",
-   "name": "อเมริกาโน่ส้ม",
-   "en": "Orange Americano",
-   "price": 50,
+   "id": "lemon-strawberry-soda",
+   "cat": "soda",
+   "name": "เลม่อนสตอเบอร์รี่โซดา",
+   "en": "Lemon Strawberry Soda",
+   "price": 45,
    "temps": [
-    "hot",
     "iced"
    ],
-   "image": "orange-americano.jpg",
+   "image": "lemon-strawberry-soda.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
   },
   {
-   "id": "coconut-americano",
-   "cat": "americano",
-   "name": "อเมริกาโน่มะพร้าว",
-   "en": "Coconut Americano",
-   "price": 50,
+   "id": "honey-lemon-soda",
+   "cat": "soda",
+   "name": "ฮันนี่เลม่อนโซดา",
+   "en": "Honey Lemon Soda",
+   "price": 45,
    "temps": [
-    "hot",
     "iced"
    ],
-   "image": "coconut-americano.jpg",
+   "image": "honey-lemon-soda.jpg",
    "best": false,
    "soldout": false,
    "hidden": false
