@@ -563,7 +563,8 @@ function flexOf(o){
   if(o.p) o.p.fields.forEach(f=>{ if(o.info[f.id]) body.push(txt(`${f.label}: ${o.info[f.id]}`)); });
   if(o.pk) o.pk.fields.forEach(f=>{ if((o.info[f.id]||"").trim()) body.push(txt(`${f.label.replace(/ \(ถ้ามี\)/,"")}: ${o.info[f.id].trim()}`)); });
   if((o.info.note||"").trim()) body.push(txt("หมายเหตุ: "+o.info.note.trim(),{color:"#555555"}));
-  return {type:"flex",altText:`สั่ง ${o.t.cups} แก้ว ยอด ${baht(o.t.total)}`,contents:{type:"bubble",body:{type:"box",layout:"vertical",contents:body}}};
+  return {type:"flex",altText:`สั่ง ${o.t.cups} แก้ว ยอด ${baht(o.t.total)}`,contents:{type:"bubble",body:{type:"box",layout:"vertical",contents:body},
+    ...(o.no?{footer:{type:"box",layout:"vertical",contents:[{type:"button",style:"secondary",height:"sm",action:{type:"message",label:"❌ ยกเลิกออเดอร์นี้",text:`ยกเลิกออเดอร์ #${o.no}`}}]}}:{})}};
 }
 function previewBubble(o){
   return `<div class="chat"><div class="bubble"><h3>ใบสั่งซื้อ อรนี่คอฟฟี ขนส่ง</h3><div class="g">#${o.no} · ${o.p?o.p.label:o.pk?"รับหน้าร้าน":"ลูกค้าทั่วไป"}</div><hr>
