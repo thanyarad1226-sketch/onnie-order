@@ -579,7 +579,7 @@ function previewBubble(o){
     ${(o.info.note||"").trim()?`<div class="g">หมายเหตุ: ${o.info.note.trim()}</div>`:""}</div></div>`;
 }
 /* ขอสิทธิ์ส่งข้อความในแชต ถ้าลูกค้ายังไม่เคยอนุญาต */
-async function ensureSend(){ try{ if(!liff.permission) return true; let p=await liff.permission.query("chat_message.write"); if(p.state==="prompt"){ await liff.permission.requestAll(); p=await liff.permission.query("chat_message.write"); } return p.state==="granted"; }catch(e){ return true; } }
+async function ensureSend(){ try{ if(!liff.permission) return true; const p=await Promise.race([liff.permission.query("chat_message.write"),new Promise(r=>setTimeout(()=>r({state:"timeout"}),2500))]); return p.state==="granted"; }catch(e){ return false; } }
 async function send(){
   const o=orderData();
   if(liffReady && liff.isInClient()){
