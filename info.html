@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ข้อมูลร้าน อรนี่คอฟฟี ขนส่ง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#2B1A12;--brown:#6B3E26;--card:#3A2519;--line:#5A3A28;--txt:#FFF4E3;--muted:#CDB9A3;--orange:#F39A2B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans Thai",sans-serif;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.brand{font-family:Kanit,sans-serif;letter-spacing:.25em;font-size:13px;color:var(--muted)}
+h1{font-family:Kanit,sans-serif;font-size:26px;margin:4px 0 16px}
+.map{display:block;width:100%;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#FFF8EE}
+.map svg{display:block;width:100%;height:auto}
+.mapbar{background:var(--brown);color:var(--txt);font-size:13.5px;padding:9px 12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.r{display:flex;gap:12px;align-items:flex-start;padding:6px 0;font-size:15px;line-height:1.45}
+.r .i{font-size:20px;width:26px;text-align:center}
+.r b{display:block;font-family:Kanit,sans-serif;font-weight:500;color:var(--muted);font-size:13px}
+.hours{color:var(--orange);font-family:Kanit,sans-serif;font-size:22px;font-weight:600}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+a.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;text-decoration:none;font-family:Kanit,sans-serif;font-weight:500;font-size:16px}
+.map-btn{background:#fff;color:var(--brown)}
+.call-btn{background:var(--orange);color:#1a1a1a}
+.order{grid-column:1/3;background:var(--brown);color:#fff;border:1px solid #8A5A3C}
+</style>
+</head>
+<body>
+<div class="brand">อรนี่คอฟฟี ขนส่ง</div>
+<h1>ข้อมูลร้าน</h1>
+
+<!-- แผนที่ชั่วคราว: เปลี่ยนเป็นรูปจริงได้ โดยแทนกล่อง .map ด้วย <img class="map" src="images/shop-map.png"> -->
+<div class="map" role="img" aria-label="แผนที่ร้าน อรนี่คอฟฟี ขนส่ง ในสำนักงานขนส่งจังหวัดอุดรธานี">
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, sans-serif">
+  <rect width="600" height="360" fill="#FFF8EE"/>
+  <rect x="0" y="282" width="600" height="46" fill="#D9CBB8"/>
+  <text x="300" y="312" font-size="18" text-anchor="middle" fill="#5A3A28">ถนนหน้าสำนักงานขนส่ง</text>
+  <rect x="60" y="40" width="300" height="200" rx="12" fill="#EFE2D2" stroke="#B89B7F" stroke-width="3"/>
+  <text x="210" y="125" font-size="22" font-weight="600" text-anchor="middle" fill="#5A3A28">สำนักงานขนส่ง</text>
+  <text x="210" y="155" font-size="20" text-anchor="middle" fill="#5A3A28">จังหวัดอุดรธานี</text>
+  <rect x="220" y="240" width="60" height="42" fill="#D9CBB8"/>
+  <text x="250" y="266" font-size="13" text-anchor="middle" fill="#5A3A28">ทางเข้า</text>
+  <path d="M470 70c-30 0-52 22-52 50 0 38 52 92 52 92s52-54 52-92c0-28-22-50-52-50z" fill="#F39A2B" stroke="#141414" stroke-width="4"/>
+  <circle cx="470" cy="120" r="18" fill="#FFF8EE" stroke="#141414" stroke-width="4"/>
+  <rect x="385" y="222" width="170" height="44" rx="22" fill="#6B3E26"/>
+  <text x="470" y="251" font-size="19" font-weight="600" text-anchor="middle" fill="#FFF4E3">อรนี่คอฟฟี ขนส่ง</text>
+  <text x="300" y="350" font-size="12" text-anchor="middle" fill="#9A846E">ภาพแผนที่ชั่วคราว</text>
+</svg>
+<div class="mapbar">จันทร์–ศุกร์ 08:00–15:30 น. | โทร 082-466-4251 | LINE @135tgutu</div>
+</div>
+
+<div class="card">
+  <div class="r"><span class="i">🕖</span><div><b>เวลาเปิด-ปิด</b>จันทร์–ศุกร์ <span class="hours">08:00–15:30 น.</span><br><span style="color:var(--muted)">หยุดวันเสาร์-อาทิตย์ และวันหยุดราชการ</span></div></div>
+  <div class="r"><span class="i">📍</span><div><b>ที่อยู่</b>ภายในสำนักงานขนส่งจังหวัดอุดรธานี</div></div>
+  <div class="r"><span class="i">📞</span><div><b>โทร</b>082-466-4251</div></div>
+  <div class="r"><span class="i">💬</span><div><b>LINE</b>@135tgutu</div></div>
+</div>
+
+<div class="btns">
+  <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5" target="_blank" rel="noopener">🗺️ นำทาง</a>
+  <a class="btn call-btn" href="tel:0824664251">📞 โทรหาร้าน</a>
+  <a class="btn order" href="https://liff.line.me/2013296201-sR6YLPPp?mode=pickup">☕ สั่งเลย รับหน้าร้าน</a>
+</div>
+</body>
+</html>
