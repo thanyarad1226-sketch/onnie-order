@@ -362,7 +362,7 @@ function maybeHowto(){
 }
 function showHowto(md){
   const src=CONFIG.howto[md]; if(!src||$("#howto")) return;
-  const done=()=>{ try{ localStorage.setItem("rideHowto:"+md,String(Date.now())); }catch(e){} const b=$("#howto"); if(b){ const v=b.querySelector("video"); v&&v.pause(); b.remove(); } };
+  const done=()=>{ try{ localStorage.setItem("onnieHowto:"+md,String(Date.now())); }catch(e){} const b=$("#howto"); if(b){ const v=b.querySelector("video"); v&&v.pause(); b.remove(); } };
   const box=document.createElement("div"); box.id="howto"; box.className="howto";
   box.innerHTML=`<div class="howcard"><div class="howhead"><b>วิธีสั่งครั้งแรก</b><button class="howx" aria-label="ปิด">✕</button></div>
     <video src="${src}" poster="${src.replace(/\.mp4$/,".jpg")}" playsinline controls preload="metadata"></video>
@@ -595,7 +595,7 @@ async function send(){
       }
       await liff.sendMessages(txt?[flexOf(o),txt]:[flexOf(o)]);
       cart=[]; info={}; freeSw=null; clearCart(); liff.closeWindow(); return;
-    }catch(err){ openSheet(`<h2>ส่งคำสั่งซื้อไม่สำเร็จ</h2><div class="note">${err.message||err}</div><div class="note">ลองกดสั่งอีกครั้ง หรือปิดหน้านี้แล้วเปิดใหม่จากเมนูในแชต RiDE Cafe</div><button class="primary" id="retryBtn">กลับไปที่ตะกร้า</button>`);
+    }catch(err){ openSheet(`<h2>ส่งคำสั่งซื้อไม่สำเร็จ</h2><div class="note">${err.message||err}</div><div class="note">ลองกดสั่งอีกครั้ง หรือปิดหน้านี้แล้วเปิดใหม่จากเมนูในแชต อรนี่คอฟฟี ขนส่ง</div><button class="primary" id="retryBtn">กลับไปที่ตะกร้า</button>`);
       $("#sheetIn").onclick=e=>{ if(e.target.id==="retryBtn") cartSheet(); }; return; }
   }
   openSheet(`<h2>ตัวอย่างข้อความที่จะส่งเข้าแชต</h2>
