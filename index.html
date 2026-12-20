@@ -229,9 +229,11 @@ function optAdd(i, opts){
 }
 /* เมนู: image = ชื่อไฟล์ในโฟลเดอร์ images/ (เว้นว่างได้), best = เมนูแนะนำ, milk:true = เลือกนมได้ */
 let MENU = [];   /* หน้าเว็บอ่านเมนูจริงจากไฟล์ menu.json (แก้ผ่านหน้า admin) */
+/* ทุกออเดอร์เลือกได้: มารับที่ร้าน หรือ ส่งถึงสำนักงาน (กรอกชื่อ + ชั้น) — ต้องตรงกับ worker.js (nt) */
+const OFFICE = {key:"office", label:"ลูกค้าทั่วไป", minDelivery:1, fields:[{id:"name",label:"ชื่อผู้รับ"},{id:"floor",label:"ชั้น / ห้อง / แผนก",deliveryOnly:true}]};
 const MODES = {
-  menu:{title:"เมนูทั้งหมด"},
-  best:{title:"เมนูแนะนำ", bestOnly:true},
+  menu:{title:"เมนูทั้งหมด", partner:OFFICE},
+  best:{title:"เมนูแนะนำ", bestOnly:true, partner:OFFICE},
   member:{title:"สมาชิกอรนี่", member:true},   // ปุ่มริชเมนู "สมาชิก"
   pickup:{title:"สั่งแล้วรับหน้าร้าน", pickup:{fields:[{id:"name",label:"ชื่อผู้รับ"},{id:"car",label:"ทะเบียน / สีรถ (ถ้ามี)",optional:true}]}}
 };
@@ -242,7 +244,7 @@ const r2=n=>Math.round(Number(n||0)*100)/100;
 const baht=n=>{ n=r2(n); return "฿"+n.toLocaleString("th-TH",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}); };
 const params=new URLSearchParams(location.search);
 let mode=MODES[params.get("mode")]?params.get("mode"):(MODES[location.hash.slice(1)]?location.hash.slice(1):"menu");
-let cat="all", cart=[], info={}, method="delivery", liffReady=false, freeSw=null, freeBean=0;
+let cat="all", cart=[], info={}, method="pickup", liffReady=false, freeSw=null, freeBean=0;
 const freeOpts=()=>[];
 
 document.addEventListener("error",e=>{ const im=e.target; if(im&&im.tagName==="IMG"&&!im.dataset.raw){ const m=(im.getAttribute("src")||"").match(/images\/([^?#/]+)$/); if(m){ im.dataset.raw=1; im.src="https://raw.githubusercontent.com/thanyarad1226-sketch/onnie-order/main/images/"+m[1]; } } },true);
@@ -258,7 +260,7 @@ function clearCart(){ try{ localStorage.removeItem(cartKey()); }catch(e){} }
 function loadCart(){
   loadedMode=mode;
   try{ const d=JSON.parse(localStorage.getItem(cartKey())||"null");
-    if(d&&Date.now()-d.t<24*3600e3&&Array.isArray(d.cart)){ cart=d.cart; info=d.info||{}; method=d.method||"delivery"; freeSw=null; freeBean=0; }
+    if(d&&Date.now()-d.t<24*3600e3&&Array.isArray(d.cart)){ cart=d.cart; info=d.info||{}; method=d.method||"pickup"; freeSw=null; freeBean=0; }
     else { cart=[]; info={}; freeSw=null; freeBean=0; }
   }catch(e){}
 }
@@ -273,7 +275,10 @@ function render(){
   const m=MODES[mode];
   $("#title").textContent=m.title;
   const perk=$("#perk");
-  if(m.partner){
+  if(m.partner&&m.partner.key==="office"){
+    perk.hidden=false; perk.dataset.p="pickup";
+    perk.innerHTML=`<span class="tag">🏪 มารับที่ร้าน · 🛵 ส่งถึงสำนักงาน</span><span>เลือกวิธีรับได้ตอนกดสั่ง · ส่งถึงชั้นในสำนักงานขนส่ง ไม่มีค่าส่ง</span>`;
+  } else if(m.partner){
     const p=m.partner;
     perk.hidden=false; perk.dataset.p=p.key;
     perk.innerHTML=`<span class="tag">${p.label.toUpperCase()}</span>
@@ -471,7 +476,7 @@ function cartSheet(){
   if(!t.cups){closeSheet();render();return;}
   if(p && t.cups<p.minDelivery) method="pickup";
   const canDeliver=p && t.cups>=p.minDelivery;
-  const pk=m.pickup, reqF=p?p.fields:pk?pk.fields.filter(f=>!f.optional):[];
+  const pk=m.pickup, pF=p?p.fields.filter(f=>method==="delivery"||!f.deliveryOnly):[], reqF=p?pF:pk?pk.fields.filter(f=>!f.optional):[];
   const missing=reqF.filter(f=>!(info[f.id]||"").trim());
   openSheet(`<h2>ตะกร้าของคุณ</h2>
     <div class="lines">${(()=>{ const nl=netLines(cart,t.disc); return cart.map((l,k)=>`<div class="line"><div class="t">${l.name}<small>${[...l.opts,baht(l.price)].join(" · ")}</small>
@@ -483,17 +488,17 @@ function cartSheet(){
       <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${SWEET.map((x,n)=>`<button data-fsw="${n}" aria-pressed="${x===freeSw}">${x}</button>`).join("")}</div>
       <div class="lbl" style="margin-top:10px">เมล็ดกาแฟ</div>
       <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${BEANS.map((x,n)=>`<button data-fbean="${n}" aria-pressed="${n===freeBean}">${x.name}<small>${x.note}</small></button>`).join("")}</div></div>`:""}
-    ${p&&!t.free?`<div class="note">อีก ${CONFIG.freeAt-t.cups} แก้ว รับอเมริกาโน่ฟรี 1 แก้ว</div>`:""}
-    <div class="sum"><div><span>${p?"รวมราคาเต็ม":"รวม"}</span><span>${baht(t.sub)}</span></div>
-      ${p?`<div class="free"><span>ส่วนลด ${p.label} ${CONFIG.discount*100}%</span><span>−${baht(t.disc)}</span></div>`:""}
+    ${p&&!t.free&&CONFIG.freeAt<100?`<div class="note">อีก ${CONFIG.freeAt-t.cups} แก้ว รับอเมริกาโน่ฟรี 1 แก้ว</div>`:""}
+    <div class="sum"><div><span>${p&&CONFIG.discount?"รวมราคาเต็ม":"รวม"}</span><span>${baht(t.sub)}</span></div>
+      ${p&&CONFIG.discount?`<div class="free"><span>ส่วนลด ${p.label} ${CONFIG.discount*100}%</span><span>−${baht(t.disc)}</span></div>`:""}
       <div class="tot"><span>ยอดชำระ</span><span>${baht(t.total)}</span></div></div>
     ${t.disc?splitHtml(cart,t.disc,t.free&&freeSw?freeOpts():null):""}
     ${p?`<div><div class="lbl">การรับสินค้า</div><div class="radios">
-        <button data-method="delivery" aria-pressed="${method==="delivery"}" ${canDeliver?"":"disabled"}>ส่งถึงที่ (ฟรี)</button>
-        <button data-method="pickup" aria-pressed="${method==="pickup"}">รับที่ร้าน</button></div></div>
+        <button data-method="pickup" aria-pressed="${method==="pickup"}">🏪 มารับที่ร้าน</button>
+        <button data-method="delivery" aria-pressed="${method==="delivery"}" ${canDeliver?"":"disabled"}>🛵 ส่งถึงสำนักงาน</button></div></div>
       ${canDeliver?"":`<div class="note">ส่งฟรีตั้งแต่ ${p.minDelivery} แก้ว เพิ่มอีก ${p.minDelivery-t.cups} แก้วเพื่อให้ไปส่ง</div>`}
-      <div><div class="lbl">ข้อมูลยืนยันสิทธิ์${method==="delivery"?" และที่อยู่จัดส่ง":""}</div><div class="fields">
-        ${p.fields.map(f=>`<label for="f-${f.id}">${f.label}<input id="f-${f.id}" data-f="${f.id}" value="${(info[f.id]||"").replace(/"/g,"&quot;")}" autocomplete="off"></label>`).join("")}</div></div>`
+      <div><div class="lbl">${method==="delivery"?"ส่งถึงใคร ชั้นไหน":"ชื่อผู้มารับ"}</div><div class="fields">
+        ${pF.map(f=>`<label for="f-${f.id}">${f.label}<input id="f-${f.id}" data-f="${f.id}" value="${(info[f.id]||"").replace(/"/g,"&quot;")}" autocomplete="off"></label>`).join("")}</div></div>`
       :pk?`<div class="note ok">🚗 รับหน้าร้าน · เครื่องดื่มพร้อมแล้วร้านจะส่งปุ่ม "มาถึงหน้าร้านแล้ว" ให้ในแชต มาถึงกดปุ่มนั้น พนักงานจะนำออกไปให้</div>
       <div><div class="lbl">ข้อมูลผู้รับ</div><div class="fields">
         ${pk.fields.map(f=>`<label for="f-${f.id}">${f.label}<input id="f-${f.id}" data-f="${f.id}" value="${(info[f.id]||"").replace(/"/g,"&quot;")}" autocomplete="off" maxlength="40"></label>`).join("")}</div></div>`
@@ -552,9 +557,9 @@ function flexOf(o){
           txt(`${k+1}. ${c.name}`,{flex:5,size:"xs"}),txt(`${c.price}−${c.disc}`,{flex:2,size:"xxs",color:"#888888",align:"end"}),txt(baht(c.net),{flex:2,size:"xs",align:"end",weight:"bold"})]})),
         ...(o.free?[{type:"box",layout:"horizontal",contents:[txt(`${cupSplit(o.lines,0).length+1}. ${CONFIG.freeItem}`,{flex:5,size:"xs",color:"#1DB446"}),txt(" ",{flex:2,size:"xxs"}),txt("฿0",{flex:2,size:"xs",align:"end",weight:"bold",color:"#1DB446"})]}]:[])]}]:[]),
     {type:"separator",margin:"md"},
-    txt(o.method==="delivery"?"🛵 ส่งถึงที่":o.pk?"🚗 รับหน้าร้าน":"🏪 รับที่ร้าน",{weight:"bold",margin:"md"})
+    txt(o.method==="delivery"?"🛵 ส่งถึงสำนักงาน":o.pk?"🚗 รับหน้าร้าน":"🏪 มารับที่ร้าน",{weight:"bold",margin:"md"})
   ];
-  if(o.p) o.p.fields.forEach(f=>body.push(txt(`${f.label}: ${o.info[f.id]||"-"}`)));
+  if(o.p) o.p.fields.forEach(f=>{ if(o.info[f.id]) body.push(txt(`${f.label}: ${o.info[f.id]}`)); });
   if(o.pk) o.pk.fields.forEach(f=>{ if((o.info[f.id]||"").trim()) body.push(txt(`${f.label.replace(/ \(ถ้ามี\)/,"")}: ${o.info[f.id].trim()}`)); });
   if((o.info.note||"").trim()) body.push(txt("หมายเหตุ: "+o.info.note.trim(),{color:"#555555"}));
   return {type:"flex",altText:`สั่ง ${o.t.cups} แก้ว ยอด ${baht(o.t.total)}`,contents:{type:"bubble",body:{type:"box",layout:"vertical",contents:body}}};
@@ -567,8 +572,8 @@ function previewBubble(o){
     ${o.p?`<div class="r" style="color:#1DB446"><span>ส่วนลด ${CONFIG.discount*100}% (หักในแต่ละแก้วแล้ว)</span><span>−${baht(o.t.disc)}</span></div>`:""}
     <div class="r"><b>ยอดชำระ</b><b>${baht(o.t.total)}</b></div><hr>
     ${o.p&&o.t.disc?`<b>แยกจ่ายรายแก้ว</b>${cupSplit(o.lines,o.t.disc).map((c,k)=>`<div class="r" style="font-size:12px"><span>${k+1}. ${c.name}</span><span style="color:#888">${c.price}−${r2(c.disc)}</span><b>${baht(c.net)}</b></div>`).join("")}${o.free?`<div class="r" style="font-size:12px;color:#1DB446"><span>${cupSplit(o.lines,0).length+1}. ${CONFIG.freeItem}</span><b>฿0</b></div>`:""}<hr>`:""}
-    <b>${o.method==="delivery"?"🛵 ส่งถึงที่":o.pk?"🚗 รับหน้าร้าน":"🏪 รับที่ร้าน"}</b>
-    ${o.p?o.p.fields.map(f=>`<div>${f.label}: ${o.info[f.id]||"-"}</div>`).join(""):""}
+    <b>${o.method==="delivery"?"🛵 ส่งถึงสำนักงาน":o.pk?"🚗 รับหน้าร้าน":"🏪 มารับที่ร้าน"}</b>
+    ${o.p?o.p.fields.filter(f=>o.info[f.id]).map(f=>`<div>${f.label}: ${o.info[f.id]}</div>`).join(""):""}
     ${o.pk?o.pk.fields.filter(f=>(o.info[f.id]||"").trim()).map(f=>`<div>${f.label.replace(/ \(ถ้ามี\)/,"")}: ${o.info[f.id].replace(/[<>&]/g,"")}</div>`).join(""):""}
     ${(o.info.note||"").trim()?`<div class="g">หมายเหตุ: ${o.info.note.trim()}</div>`:""}</div></div>`;
 }
