@@ -579,12 +579,12 @@ function previewBubble(o){
     ${(o.info.note||"").trim()?`<div class="g">หมายเหตุ: ${o.info.note.trim()}</div>`:""}</div></div>`;
 }
 /* ขอสิทธิ์ส่งข้อความในแชต ถ้าลูกค้ายังไม่เคยอนุญาต */
-async function ensureSend(){ try{ if(!liff.permission) return; const p=await liff.permission.query("chat_message.write"); if(p.state==="prompt") await liff.permission.requestAll(); }catch(e){} }
+async function ensureSend(){ try{ if(!liff.permission) return true; let p=await liff.permission.query("chat_message.write"); if(p.state==="prompt"){ await liff.permission.requestAll(); p=await liff.permission.query("chat_message.write"); } if(p.state==="granted") return true; if(!sessionStorage.getItem("onnieTokFix")){ sessionStorage.setItem("onnieTokFix","1"); saveCart(); Object.keys(localStorage).filter(k=>/^LIFF_STORE/.test(k)).forEach(k=>localStorage.removeItem(k)); location.reload(); return false; } }catch(e){} return true; }
 async function send(){
   const o=orderData();
   if(liffReady && liff.isInClient()){
     const btn=$("#sendBtn"); if(btn){ btn.disabled=true; btn.textContent="กำลังส่งออเดอร์…"; }
-    await ensureSend();
+    if(!(await ensureSend())) return;
     let txt=null;
     try{
       if(CONFIG.api && !CONFIG.api.startsWith("__")){
