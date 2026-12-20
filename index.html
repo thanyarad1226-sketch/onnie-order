@@ -428,11 +428,11 @@ function pickSheet(id, editIdx){
   const seg=(key,list,sel,label)=>`<div class="seg" style="grid-template-columns:repeat(${list.length},minmax(0,1fr))">${list.map((x,n)=>`<button data-${key}="${n}" aria-pressed="${n===sel}">${label(x)}</button>`).join("")}</div>`;
   const draw=()=>{
     const pic=imgUrl(i);
-    openSheet(`<div><h2>${i.name}</h2><div class="g2">${i.en||""} · ${i.was>i.price?`<s class="was">${baht(i.was)}</s> <b class="now">${baht(i.price)}</b> <span class="saletag">ราคาพิเศษ</span>`:baht(i.price)}</div></div>
+    openSheet(`<div><h2>${i.name}</h2><div class="g2">${i.en||""} · ${i.was>i.price?`<s class="was">${baht(i.was)}</s> <b class="now">${baht(i.price)}</b> <span class="saletag">ราคาพิเศษ</span>`:baht(unit())}</div></div>
     ${pic?`<img class="hero" src="${pic}" alt="">`:""}
     ${i.desc?`<p class="desc">${String(i.desc).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</p>`:""}
     ${c.desc?`<p class="desc">☕ ${String(c.desc).replace(/[&<>"]/g,"")}</p>`:""}
-    ${multiT?`<div><div class="lbl">ร้อน / เย็น / ปั่น</div>${seg("tp",T,T.indexOf(tp),t=>`${TEMPS[t].name}${TEMPS[t].add?`<small>${TEMPS[t].add>0?"+":"−"}${baht(Math.abs(TEMPS[t].add))}</small>`:""}`)}</div>`:""}
+    ${multiT?`<div><div class="lbl">ร้อน / เย็น / ปั่น</div>${seg("tp",T,T.indexOf(tp),t=>`${TEMPS[t].name}<small>${baht(i.price+TEMPS[t].add)}</small>`)}</div>`:""}
     ${c.nosweet?"":`<div><div class="lbl">ระดับความหวาน <span class="req">ต้องเลือก</span></div>${seg("sw",SWEET,SWEET.indexOf(sw),x=>x==="ไม่หวาน"?x:"หวาน "+x).replace("repeat(4,","repeat(2,")}</div>`}
     ${TP.length?`<div><div class="lbl">ท็อปปิ้ง (ไม่บังคับ · เลือกได้หลายอย่าง)</div><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${TP.map(([n,p])=>`<button data-top="${n}" aria-pressed="${tops.includes(n)}">+ ${n}<small>+${baht(p)}</small></button>`).join("")}</div></div>`:""}
     <label for="i-note"><div class="lbl">หมายเหตุแก้วนี้ (ถ้ามี)</div><textarea id="i-note" rows="2" maxlength="60" placeholder="เช่น น้ำแข็งน้อย, แยกน้ำแข็ง, ไม่ใส่หลอด">${note.replace(/[<>&"]/g,"")}</textarea></label>
