@@ -597,8 +597,12 @@ async function send(){
         o.no=j.no; o.t={...o.t,sub:j.subtotal,disc:j.discount,total:j.total}; o.method=j.method;
         txt={type:"text",text:`ยืนยันออเดอร์ #${j.no} ยอด ฿${j.total} ชำระด้วย QR และส่งสลิปเพื่อเริ่มการสั่งซื้อ`};
       }
-      if(!canSend && o.no) throw new Error("no-chat-permission");
-      await liff.sendMessages(txt?[flexOf(o),txt]:[flexOf(o)]);
+      let sent=false;
+      if(canSend){ try{ await liff.sendMessages(txt?[flexOf(o),txt]:[flexOf(o)]); sent=true; }catch(e){ if(!o.no) throw e; } }
+      if(!sent && o.no){ /* ส่งจากหน้าสั่งไม่ได้ → ให้ร้านส่งใบสั่ง + QR เข้าแชตลูกค้าแทน */
+        const pr=await fetch(CONFIG.api+"/api/push",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({accessToken:liff.getAccessToken(),no:o.no})});
+        if(!pr.ok) throw new Error("push-failed");
+      }
       cart=[]; info={}; freeSw=null; clearCart(); liff.closeWindow(); return;
     }catch(err){
       if(o.no){ /* ออเดอร์เข้าร้านแล้ว แต่ส่งข้อความเข้าแชตไม่ได้ → ให้ลูกค้ากดส่งเลขออเดอร์เอง ร้านจะตอบ QR */
