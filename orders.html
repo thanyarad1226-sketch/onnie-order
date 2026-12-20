@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>อรนี่คอฟฟี · ออเดอร์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#2B1A12; --surface:#3A2519; --surface-2:#4A3022; --line:rgba(160,180,255,.18);
+  --fg:#FFF4E3; --muted:#CDB9A3; --accent:#F39A2B; --accent-2:#FFD08A;
+  --pending:#FFB547; --slip:#4FB3FF; --paid:#3DD68C; --done:#8A93B8; --bad:#FF6B6B;
+  --display:"Kanit","IBM Plex Sans Thai",system-ui,sans-serif; --body:"IBM Plex Sans Thai","Kanit",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;padding:env(safe-area-inset-top,0) max(12px,env(safe-area-inset-right,0px)) 40px max(12px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px}
+h1{font-family:var(--display);font-size:24px;margin:0}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;font-weight:600}
+.tab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:600;background:var(--surface-2)}
+.btn.primary{background:var(--paid);color:#062514}
+.btn.blue{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ptform{display:grid;gap:8px;max-width:460px}.ptlbl{font-family:var(--display);font-weight:500;font-size:15px;margin-top:4px}
+.ptin{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}
+.ptin.code{letter-spacing:.2em}.ptin:focus{outline:2px solid var(--accent);border-color:transparent}
+.ptwho{border-radius:12px;padding:10px 14px;background:var(--surface-2)}.ptwho small{display:block;color:var(--muted);font-size:13px}.ptwho b{font-family:var(--display);font-size:19px}
+.ptwho.ok{background:rgba(61,214,140,.14);border:1px solid var(--paid)}.ptwho.bad{border:1px solid var(--bad);color:var(--bad)}
+.ptcalc{background:var(--bg);border-radius:12px;padding:12px 14px;color:var(--muted)}.ptcalc b{color:var(--fg);font-family:var(--display);font-size:20px}
+.ptgo{padding:15px;font-size:18px}
+.ptrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg)}.ptrow:last-child{border-bottom:0}
+.ptrow>div{flex:1;min-width:0}.ptrow small{display:block;color:var(--muted);font-size:13px}.ptrow span{font-family:var(--display);font-weight:600;font-size:18px;color:var(--accent-2)}
+.ptrow.void{opacity:.5}.ptrow.void span{text-decoration:line-through}
+input[type=password],input[type=date],input[type=month],#resetTxt{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--surface);border-radius:16px;padding:22px;display:grid;gap:12px}
+.err{color:var(--bad);font-size:14px}
+.sub{color:var(--muted);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 10px}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--accent-2)}
+.chip b{font-family:var(--display);margin-left:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;align-items:start}
+.card{background:var(--surface);border-radius:16px;padding:14px;display:grid;gap:10px;border-left:6px solid var(--st,var(--line))}
+.card.new{animation:flash 1.2s ease-in-out 3}
+@keyframes flash{50%{box-shadow:0 0 0 3px var(--pending)}}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.no{font-family:var(--display);font-size:20px;font-weight:600}
+.time{color:var(--muted);font-size:14px}
+.total{font-family:var(--display);font-size:30px;font-weight:700;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:13px;font-weight:600;border-radius:8px;padding:2px 8px;background:var(--surface-2)}
+.st{color:#2B1A12;background:var(--st)}
+.who{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.items{margin:0;padding:0;list-style:none;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:8px}
+.items li{display:flex;justify-content:space-between;gap:8px}
+.items small{display:block;color:var(--muted);font-size:13px}
+.free{color:var(--paid)}
+.deliver{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.slipimg{width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:120px;padding:13px}
+.notify{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--surface);border-radius:14px;padding:14px}
+.kpi .v{font-family:var(--display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:14px}
+.panel{background:var(--surface);border-radius:14px;padding:14px;margin:10px 0}
+.panel h2{font-family:var(--display);font-size:18px;margin:0 0 10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--line);overflow-x:auto}
+.bars div{flex:1 0 12px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12px;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.axis{display:flex;gap:3px;font-size:11px;color:var(--muted);overflow:hidden}
+.axis span{flex:1 0 12px;text-align:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right}
+.tbl{overflow-x:auto}
+.hbar{height:8px;background:var(--accent);border-radius:4px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:16px}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.arrived{background:#3DD68C;color:#062514;font-weight:700;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.4;animation:pulse 1.2s ease-in-out infinite}
+.card.here{box-shadow:0 0 0 3px #3DD68C}
+@keyframes pulse{50%{opacity:.75}}
+.dsum{background:var(--surface);border-radius:16px;padding:14px 14px 6px;margin:4px 0 12px}
+.dsum .kpis{margin:8px 0}.dsum .kpi{background:rgba(255,255,255,.04)}
+.dsh{font-weight:600;font-size:16px}
+.dmore summary{cursor:pointer;color:var(--muted);font-size:14px;padding:4px 0 10px}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.dlist span{background:rgba(255,255,255,.06);border-radius:999px;padding:5px 10px;font-size:13px}
+.cfind{flex:1;min-width:180px;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.ctag{font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:6px;background:rgba(61,214,140,.16);color:var(--paid)}
+.ctag.away{background:rgba(255,181,71,.16);color:var(--pending)}
+.bars.chat div{background:#3DD68C}
+.sheetbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sheetbox a.btn{text-decoration:none;color:inherit}
+.tabs{flex-wrap:nowrap;overflow-x:auto}.tab{white-space:nowrap;flex:0 0 auto}
+.danger-zone{margin-top:24px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);border-radius:16px;padding:14px;display:grid;gap:8px}
+.danger-zone input{flex:1;min-width:180px}
+.btn.del{margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="login" id="login" hidden>
+    <h1>อรนี่คอฟฟี หลังบ้าน</h1>
+    <div class="sub">ใส่รหัสผ่านพนักงานหรือผู้บริหาร</div>
+    <input type="password" id="pw" placeholder="รหัสผ่าน" autocomplete="current-password">
+    <button class="btn blue" id="loginBtn">เข้าสู่ระบบ</button>
+    <div class="err" id="loginErr"></div>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <h1>อรนี่คอฟฟี ออเดอร์</h1>
+      <div class="tabs"><button class="tab" data-tab="orders" aria-pressed="true">ออเดอร์</button><button class="tab" data-tab="points">ให้คะแนน</button><button class="tab" data-tab="summary" id="sumTab" hidden>สรุปยอด</button><button class="tab" data-tab="customers" id="custTab" hidden>ลูกค้า</button><button class="tab" id="logout">ออก</button></div>
+    </header>
+
+    <section id="ordersView">
+      <div class="bar">
+        <input type="date" id="day">
+        <button class="btn ghost" id="soundBtn">🔔 เปิดเสียงแจ้งเตือน</button>
+        <label class="notify"><input type="checkbox" id="notify" checked> ส่งข้อความแจ้งลูกค้าเมื่อกดปุ่ม</label>
+        <span class="sub" id="sync"></span>
+      </div>
+      <div id="daysum"></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="list"></div>
+    </section>
+
+    <section id="pointsView" hidden>
+      <div class="panel ptform">
+        <h2>ให้คะแนนหน้าร้าน (สมาชิกอรนี่)</h2>
+        <label class="ptlbl" for="ptCode">1. รหัสสมาชิก 4 หลัก</label>
+        <input id="ptCode" class="ptin code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+        <div class="ptwho" id="ptWho" hidden></div>
+        <label class="ptlbl" for="ptAmt">2. ยอดเงินในบิล (บาท)</label>
+        <input id="ptAmt" class="ptin" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0">
+        <div class="ptcalc" id="ptCalc">ระบบคิดให้อัตโนมัติ: ทุก 50 บาท = 1 คะแนน (เศษปัดทิ้ง)</div>
+        <button class="btn blue ptgo" id="ptGo" disabled>ยืนยันให้คะแนน</button>
+        <div class="sub" id="ptMsg"></div>
+      </div>
+      <div class="panel"><h2>ให้คะแนนวันนี้</h2><div id="ptRecent" class="sub">ยังไม่มีรายการ</div></div>
+      <div class="panel" id="ptOwner" hidden><h2>สมาชิกทั้งหมด</h2><div id="ptMembers" class="sub"></div></div>
+    </section>
+
+    <section id="custView" hidden>
+      <div class="kpis" id="custKpi"></div>
+      <div class="bar"><input class="cfind" id="custFind" placeholder="ค้นหาชื่อลูกค้า หรือรหัสสมาชิก" autocomplete="off"></div>
+      <div class="chips" id="custSort"></div>
+      <div class="panel"><div class="tbl" id="custList"><div class="empty">กำลังโหลด…</div></div></div>
+      <div class="sub">นับจากออเดอร์ใน LINE ที่ได้รับเงินแล้ว · ชื่อตามชื่อ LINE ของลูกค้า</div>
+    </section>
+
+    <section id="summaryView" hidden>
+      <div class="bar"><input type="month" id="month"><button class="btn ghost" id="csv">ดาวน์โหลด Excel (CSV)</button></div>
+      <div id="sum"></div>
+      <div id="chatsum"></div>
+      <div class="panel" id="sheetPanel"><h2>สำเนาข้อมูลใน Google Sheets</h2><div class="sheetbox" id="sheetBox"><span class="sub">กำลังตรวจสอบ…</span></div><div class="sub" id="sheetMsg"></div></div>
+      <div class="danger-zone">
+        <b>🧹 ล้างออเดอร์ทั้งหมด (สำหรับเริ่มใช้งานจริง)</b>
+        <div class="sub">ลบออเดอร์และยอดขายทั้งหมดในระบบแบบถาวร กู้คืนไม่ได้ ใช้ครั้งเดียวตอนเริ่มเปิดใช้จริง หากต้องการลบทีละออเดอร์ ใช้ปุ่ม 🗑 ลบออเดอร์ ในแท็บออเดอร์</div>
+        <div class="bar"><input id="resetTxt" placeholder='พิมพ์คำว่า ล้างข้อมูล' autocomplete="off"><button class="btn danger" id="resetBtn">ล้างออเดอร์ทั้งหมด</button></div>
+        <div class="sub" id="resetMsg"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt="สลิป"></div>
+
+<script>
+const API = "https://onnie-order-api.thanyarad1226.workers.dev"; // ที่อยู่ระบบหลังบ้านบน Cloudflare
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const baht=n=>"฿"+Number(n||0).toLocaleString("th-TH");
+const bkkToday=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+const ST={pending:["รอชำระ","var(--pending)"],slip:["ได้รับสลิป","var(--slip)"],paid:["ชำระแล้ว · กำลังทำ","var(--paid)"],ready:["พร้อมรับ · รอลูกค้ามาถึง","#B98CFF"],done:["เสร็จแล้ว","var(--done)"],cancelled:["ยกเลิก","var(--bad)"]};
+const MODE={general:"ลูกค้าทั่วไป",pickup:"🚗 รับหน้าร้าน",member:"สมาชิก"};
+let key="", role="", orders=[], filter="active", seen=null, soundOn=false, audioCtx=null, slipUrls={}, timer=null;
+try{ key=localStorage.getItem("onnieAdminKey")||""; const n=localStorage.getItem("onnieNotify"); if(n!==null) $("#notify").checked=n==="1"; }catch(e){}
+
+async function api(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{"x-admin-key":key,"content-type":"application/json",...(opt.headers||{})}});
+  if(!r.ok){ const j=await r.json().catch(()=>({})); const e=new Error(j.error||("ระบบตอบกลับ "+r.status)); e.status=r.status; throw e; }
+  return r;
+}
+async function login(){
+  try{
+    const r=await (await api("/api/admin/whoami")).json(); role=r.role;
+    try{localStorage.setItem("onnieAdminKey",key);}catch(e){}
+    $("#login").hidden=true; $("#app").hidden=false; $("#sumTab").hidden=role!=="owner"; $("#custTab").hidden=role!=="owner";
+    $("#day").value=bkkToday(); $("#month").value=bkkToday().slice(0,7);
+    loadOrders(); clearInterval(timer); timer=setInterval(()=>{ if($("#day").value===bkkToday()) loadOrders(true); },10000);
+  }catch(e){ $("#login").hidden=false; $("#app").hidden=true; $("#loginErr").textContent=key?e.message:""; }
+}
+$("#loginBtn").onclick=()=>{ key=$("#pw").value.trim(); login(); };
+$("#pw").onkeydown=e=>{ if(e.key==="Enter") $("#loginBtn").click(); };
+$("#logout").onclick=()=>{ try{localStorage.removeItem("onnieAdminKey");}catch(e){} key=""; clearInterval(timer); $("#pw").value=""; $("#loginErr").textContent=""; $("#app").hidden=true; $("#login").hidden=false; };
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#ordersView").hidden=b.dataset.tab!=="orders"; $("#summaryView").hidden=b.dataset.tab!=="summary"; $("#pointsView").hidden=b.dataset.tab!=="points"; $("#custView").hidden=b.dataset.tab!=="customers"; if(b.dataset.tab==="customers") loadCustomers(); if(b.dataset.tab==="summary") loadSummary(); if(b.dataset.tab==="points") openPoints(); });
+$("#notify").onchange=()=>{ try{localStorage.setItem("onnieNotify",$("#notify").checked?"1":"0");}catch(e){} };
+$("#day").onchange=()=>{ seen=null; loadOrders(); };
+$("#soundBtn").onclick=()=>{ soundOn=!soundOn; if(soundOn){ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); beep(); } $("#soundBtn").textContent=soundOn?"🔔 เสียงแจ้งเตือน: เปิด":"🔕 เปิดเสียงแจ้งเตือน"; };
+function beep(){ if(!soundOn||!audioCtx) return; const t=audioCtx.currentTime; [0,.25,.5].forEach((d,i)=>{ const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.frequency.value=i===2?1175:880; g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.4,t+d+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d+.2); o.connect(g).connect(audioCtx.destination); o.start(t+d); o.stop(t+d+.22); }); }
+
+async function loadOrders(quiet){
+  try{
+    const d=await (await api("/api/admin/orders?date="+$("#day").value)).json();
+    const sig=o=>o.no+":"+o.status+":"+(o.arrived_at?1:0);
+    const prev=seen; seen=new Set(d.orders.map(sig));
+    const fresh=prev?d.orders.filter(o=>!prev.has(sig(o))&&(o.status==="pending"||o.status==="slip"||(o.arrived_at&&["paid","ready"].includes(o.status)))):[];
+    orders=d.orders; render(new Set(fresh.map(o=>o.no)));
+    const arr=fresh.filter(o=>o.arrived_at);
+    if(fresh.length){ beep(); if(arr.length) setTimeout(beep,900); document.title=arr.length?`🚗 ลูกค้ามาถึง ${arr.map(o=>"#"+o.no).join(" ")} · อรนี่`:`(${fresh.length}) ออเดอร์ใหม่ · อรนี่`; setTimeout(()=>document.title="RIDE Orders",8000); }
+    $("#sync").textContent="อัปเดต "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }catch(e){ if(e.status===401) return $("#logout").click(); $("#sync").textContent="เชื่อมต่อไม่ได้: "+e.message; }
+}
+const ACTIVE=["pending","slip","paid","ready"];
+function counts(){ const c={active:0,pending:0,slip:0,paid:0,ready:0,done:0,cancelled:0,all:orders.length}; orders.forEach(o=>{c[o.status]=(c[o.status]||0)+1; if(ACTIVE.includes(o.status)) c.active++;}); return c; }
+function daySum(){
+  const SOLD=["paid","ready","done"], sold=orders.filter(o=>SOLD.includes(o.status)), unpaid=orders.filter(o=>o.status==="pending"||o.status==="slip");
+  const cups=sold.reduce((a,o)=>a+(o.cups||0),0), free=sold.filter(o=>o.free).length, rev=sold.reduce((a,o)=>a+(o.total||0),0), disc=sold.reduce((a,o)=>a+(o.discount||0),0);
+  const items={}; sold.forEach(o=>(o.lines||[]).forEach(l=>{items[l.name]=(items[l.name]||0)+l.qty;})); if(free) items["อเมริกาโน่ (แถม)"]=(items["อเมริกาโน่ (แถม)"]||0)+free;
+  const top=Object.entries(items).sort((a,b)=>b[1]-a[1]);
+  const grp={}; sold.forEach(o=>{const k=MODE[o.mode]||o.mode; grp[k]=grp[k]||{n:0,r:0}; grp[k].n+=o.cups||0; grp[k].r+=o.total||0;});
+  const d=$("#day").value, isToday=d===bkkToday(), lbl=isToday?"วันนี้":new Date(d+"T00:00:00+07:00").toLocaleDateString("th-TH",{day:"numeric",month:"short"});
+  $("#daysum").innerHTML=`<div class="dsum"><div class="dsh">📊 สรุปยอดขาย${lbl} <span class="sub">(นับเฉพาะออเดอร์ที่ได้รับเงินแล้ว)</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${cups.toLocaleString("th-TH")} แก้ว</div><div class="l">ขายแล้ว${free?` · แถมฟรีอีก ${free}`:""}</div></div>
+      <div class="kpi"><div class="v">${baht(rev)}</div><div class="l">ยอดขาย${disc?` · ส่วนลด ${baht(disc)}`:""}</div></div>
+      <div class="kpi"><div class="v">${sold.length}</div><div class="l">ออเดอร์</div></div>
+      <div class="kpi"><div class="v">${unpaid.length}</div><div class="l">รอชำระ${unpaid.length?` · ${baht(unpaid.reduce((a,o)=>a+(o.total||0),0))}`:""}</div></div></div>
+    ${top.length?`<details class="dmore"><summary>ดูแยกเมนู / กลุ่มลูกค้า</summary>
+      <div class="dlist">${top.map(([n,q])=>`<span>${esc(n)} <b>${q}</b></span>`).join("")}</div>
+      <div class="dlist">${Object.entries(grp).map(([k,v])=>`<span>${esc(k)} <b>${v.n} แก้ว · ${baht(v.r)}</b></span>`).join("")}</div></details>`:""}</div>`;
+}
+function render(fresh=new Set()){
+  daySum();
+  const c=counts();
+  const chips=[["active","ต้องจัดการ","var(--fg)"],["slip","ได้รับสลิป",ST.slip[1]],["pending","รอชำระ",ST.pending[1]],["paid","กำลังทำ",ST.paid[1]],["ready","พร้อมรับ",ST.ready[1]],["done","เสร็จแล้ว",ST.done[1]],["cancelled","ยกเลิก",ST.cancelled[1]],["all","ทั้งหมด","var(--muted)"]];
+  $("#chips").innerHTML=chips.map(([k,l,col])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}"><span class="dot" style="background:${col}"></span>${l}<b>${c[k]}</b></button>`).join("");
+  const order={slip:1,pending:2,paid:3,ready:4,done:5,cancelled:6}, rank=o=>(o.arrived_at&&["paid","ready"].includes(o.status))?0:order[o.status];
+  const list=orders.filter(o=>filter==="all"||(filter==="active"?ACTIVE.includes(o.status):o.status===filter))
+    .sort((a,b)=>filter==="active"?(rank(a)-rank(b))||(a.created_at-b.created_at):b.created_at-a.created_at);
+  $("#list").innerHTML=list.length?list.map(o=>card(o,fresh.has(o.no))).join(""):`<div class="empty">ไม่มีออเดอร์ในหมวดนี้</div>`;
+  list.filter(o=>o.has_slip).forEach(loadSlip);
+}
+function card(o,isNew){
+  const [stl,col]=ST[o.status]||["",""];
+  const t=new Date(o.created_at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+  const info=Object.values(o.info||{}).filter(Boolean).join(" · ");
+  const acts={
+    pending:`<button class="btn primary" data-act="paid" data-no="${o.no}">ได้รับเงินแล้ว</button><button class="btn danger" data-act="cancelled" data-no="${o.no}">ยกเลิก</button>`,
+    slip:`<button class="btn primary" data-act="paid" data-no="${o.no}">ได้รับเงินแล้ว</button><button class="btn danger" data-act="cancelled" data-no="${o.no}">ยกเลิก</button>`,
+    paid:o.method==="delivery"?`<button class="btn blue" data-act="done" data-no="${o.no}">ออกไปส่งแล้ว</button>`
+      :o.arrived_at?`<button class="btn primary" data-act="done" data-no="${o.no}">✅ ส่งแล้ว · ส่งข้อความขอบคุณ</button>`
+      :`<button class="btn blue" data-act="ready" data-no="${o.no}">☕ เครื่องดื่มพร้อมแล้ว</button>`,
+    ready:`<button class="btn primary" data-act="done" data-no="${o.no}">✅ ส่งแล้ว · ส่งข้อความขอบคุณ</button>`,
+    done:"", cancelled:`<button class="btn ghost" data-act="pending" data-no="${o.no}">กู้คืนออเดอร์</button>`
+  }[o.status]||"";
+  const delBtn=role==="owner"?`<button class="btn ghost del" data-del="${o.no}">🗑 ลบออเดอร์</button>`:"";
+  return `<article class="card${isNew?" new":""}${o.arrived_at&&["paid","ready"].includes(o.status)?" here":""}" style="--st:${col}">
+    <div class="top"><div><div class="no">#${esc(o.no)}</div><div class="time">${t} · ${esc(o.display_name||"ลูกค้า")}</div></div><div class="total">${baht(o.total)}</div></div>
+    <div class="who"><span class="badge st">${stl}</span><span class="badge">${MODE[o.mode]||esc(o.mode)}</span>${o.mode==="pickup"?"":`<span class="badge">${o.method==="delivery"?"🛵 ส่งถึงที่":"🏪 รับที่ร้าน"}</span>`}<span class="badge">${o.cups} แก้ว</span></div>
+    ${o.arrived_at&&["paid","ready"].includes(o.status)?`<div class="arrived">🚗 ลูกค้ามาถึงหน้าร้านแล้ว · ${new Date(o.arrived_at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น.${o.info&&o.info.car?`<br><b>${esc(o.info.car)}</b>`:""}</div>`:o.status==="ready"?`<div class="sub">ส่งปุ่ม "มาถึงแล้ว" ให้ลูกค้าแล้ว · รอลูกค้ามาถึง</div>`:""}
+    ${info?`<div class="deliver">${o.method==="delivery"?"ส่งที่: ":o.mode==="pickup"?"ผู้รับ: ":"ข้อมูลสิทธิ์: "}<b>${esc(info)}</b></div>`:""}
+    <ul class="items">${o.lines.map(l=>`<li><span>${esc(l.name)} x${l.qty}<small>${esc((l.opts||[]).join(" · "))}</small></span><span>${baht(l.unit*l.qty)}</span></li>`).join("")}
+      ${o.free?`<li class="free"><span>อเมริกาโน่ แถมฟรี x1<small>${esc(o.free.join(" · "))}</small></span><span>฿0</span></li>`:""}
+      ${o.discount?`<li><span>ส่วนลด</span><span>−${baht(o.discount)}</span></li>`:""}</ul>
+    ${o.note?`<div class="deliver">📝 ${esc(o.note)}</div>`:""}
+    ${o.has_slip?`<img class="slipimg" data-slip="${o.no}" alt="สลิปออเดอร์ ${esc(o.no)}">`:(o.status==="pending"?`<div class="sub">ยังไม่ได้รับสลิป</div>`:"")}
+    ${acts||delBtn?`<div class="acts">${acts}${delBtn}</div>`:""}
+  </article>`;
+}
+async function loadSlip(o){
+  const img=document.querySelector(`[data-slip="${o.no}"]`); if(!img) return;
+  if(!slipUrls[o.no]){ try{ const r=await api("/api/admin/slip/"+o.no); slipUrls[o.no]=URL.createObjectURL(await r.blob()); }catch(e){ return; } }
+  img.src=slipUrls[o.no];
+}
+document.addEventListener("click",async e=>{
+  const f=e.target.closest("[data-f]"); if(f){ filter=f.dataset.f; render(); return; }
+  const s=e.target.closest("[data-slip]"); if(s&&s.src){ $("#zoomImg").src=s.src; $("#zoom").hidden=false; return; }
+  if(e.target.closest("#zoom")){ $("#zoom").hidden=true; return; }
+  const dl=e.target.closest("[data-del]");
+  if(dl){ if(!dl.dataset.sure){ dl.dataset.sure=1; dl.textContent="กดอีกครั้งเพื่อลบถาวร"; setTimeout(()=>{ if(dl.isConnected){ delete dl.dataset.sure; dl.textContent="🗑 ลบออเดอร์"; } },5000); return; }
+    dl.disabled=true; dl.textContent="กำลังลบ…";
+    try{ await api(`/api/admin/orders/${dl.dataset.del}/delete`,{method:"POST",body:"{}"}); orders=orders.filter(x=>x.no!==dl.dataset.del); render(); $("#sync").textContent=`ลบ #${dl.dataset.del} แล้ว`; }
+    catch(err){ dl.disabled=false; dl.textContent="🗑 ลบออเดอร์"; alert0(err.message); }
+    return; }
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const act=b.dataset.act, no=b.dataset.no;
+  if(act==="cancelled" && !b.dataset.sure){ b.dataset.sure=1; b.textContent="กดอีกครั้งเพื่อยกเลิก"; return; }
+  b.disabled=true; const old=b.textContent; b.textContent="กำลังบันทึก…";
+  try{
+    const notify=$("#notify").checked && act!=="pending";
+    const r=await (await api(`/api/admin/orders/${no}/status`,{method:"POST",body:JSON.stringify({status:act,notify})})).json();
+    const o=orders.find(x=>x.no===no); if(o) o.status=act;
+    render(); $("#sync").textContent=`#${no} → ${ST[act][0]}${r.notified?" · แจ้งลูกค้าแล้ว":""}`;
+  }catch(err){ b.disabled=false; b.textContent=old; alert0(err.message); }
+});
+function alert0(m){ $("#sync").textContent="ไม่สำเร็จ: "+m; $("#sync").style.color="var(--bad)"; setTimeout(()=>$("#sync").style.color="",6000); }
+
+/* ---------- สมาชิกอรนี่: ให้คะแนนหน้าร้าน ---------- */
+let ptMember=null, ptForce=false, ptSeq=0;
+const ptAmount=()=>Math.floor(Number($("#ptAmt").value.replace(/\D/g,""))||0);
+function ptUpdate(){
+  const a=ptAmount(), p=Math.floor(a/50);
+  $("#ptCalc").innerHTML=a?`${baht(a)} ÷ 50 = <b>${p} คะแนน</b>${a%50?" (เศษปัดทิ้ง)":""}`:"ระบบคิดให้อัตโนมัติ: ทุก 50 บาท = 1 คะแนน (เศษปัดทิ้ง)";
+  $("#ptGo").disabled=!(ptMember&&p>=1);
+  $("#ptGo").textContent=ptForce?"ยืนยันอีกครั้ง (คนละบิล)":"ยืนยันให้คะแนน";
+}
+async function ptLookup(){
+  const code=$("#ptCode").value.replace(/\D/g,"").slice(0,4); $("#ptCode").value=code; ptMember=null; ptForce=false;
+  const w=$("#ptWho"); w.hidden=code.length!==4; w.className="ptwho"; ptUpdate();
+  if(code.length!==4) return;
+  const seq=++ptSeq; w.textContent="กำลังค้นหา…";
+  try{ const d=await (await api("/api/member/lookup?code="+code)).json(); if(seq!==ptSeq) return;
+    ptMember=d; w.className="ptwho ok"; w.innerHTML=`<small>พบสมาชิก · ปัจจุบัน ${d.points} คะแนน</small><b>${esc(d.name)}</b>`; $("#ptAmt").focus(); }
+  catch(e){ if(seq!==ptSeq) return; w.className="ptwho bad"; w.textContent=e.message; }
+  ptUpdate();
+}
+$("#ptCode").oninput=ptLookup;
+$("#ptAmt").oninput=()=>{ $("#ptAmt").value=$("#ptAmt").value.replace(/\D/g,""); ptForce=false; ptUpdate(); };
+$("#ptGo").onclick=async()=>{
+  if(!ptMember) return; const b=$("#ptGo"); b.disabled=true;
+  try{
+    const d=await (await api("/api/member/grant",{method:"POST",body:JSON.stringify({code:ptMember.code,amount:ptAmount(),force:ptForce})})).json();
+    $("#ptMsg").innerHTML=`✅ ให้ <b>${esc(d.name)}</b> (รหัส ${esc(d.code)}) +${d.added} คะแนน · รวม ${d.points} คะแนน`;
+    $("#ptCode").value=""; $("#ptAmt").value=""; ptMember=null; ptForce=false; $("#ptWho").hidden=true; ptUpdate(); loadPoints(); $("#ptCode").focus();
+  }catch(e){ $("#ptMsg").textContent="⚠️ "+e.message; ptForce=e.status===409; ptUpdate(); }
+};
+async function loadPoints(){
+  try{
+    const d=await (await api("/api/member/recent?date="+bkkToday())).json();
+    $("#ptRecent").innerHTML=d.rows.length?d.rows.map(r=>{
+      const t=new Date(r.created_at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+      const what=r.kind==="redeem"?`แลกของรางวัล${r.note?" · "+esc(r.note):""}`:baht(r.amount);
+      return `<div class="ptrow${r.void_at?" void":""}"><div><b>${esc(r.code)} · ${esc(r.name||"")}</b><small>${t} · ${what}${r.void_at?" · ยกเลิกแล้ว":""}</small></div><span>${r.points>0?"+":""}${r.points}</span>${r.void_at?"":`<button class="btn ghost" data-void="${r.id}">ยกเลิก</button>`}</div>`; }).join(""):"ยังไม่มีรายการ";
+  }catch(e){ $("#ptRecent").textContent=e.message; }
+  if(role==="owner"){ $("#ptOwner").hidden=false;
+    try{ const m=await (await api("/api/member/summary")).json();
+      $("#ptMembers").innerHTML=`<div class="kpi" style="margin-bottom:10px"><div class="sub">จำนวนสมาชิก</div><div class="v">${m.members} คน</div></div>`+(m.top.length?`<div class="tbl"><table><tr><th>รหัส</th><th>ชื่อ LINE</th><th>จาก LINE</th><th>หน้าร้าน</th><th>แลกไป</th><th>คงเหลือ</th></tr>${m.top.map(t=>`<tr><td>${esc(t.code)}</td><td>${esc(t.name||"")}</td><td>${t.line}</td><td>${t.shop}</td><td>${t.used}</td><td><b>${t.points}</b></td></tr>`).join("")}</table></div>`:"");
+    }catch(e){ $("#ptMembers").textContent=e.message; } }
+}
+function openPoints(){ loadPoints(); $("#ptCode").focus(); }
+$("#ptRecent").onclick=async e=>{ const b=e.target.closest("[data-void]"); if(!b) return;
+  if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="ยืนยันยกเลิก?"; b.classList.replace("ghost","danger"); setTimeout(()=>{ if(b.isConnected){ b.dataset.sure=""; b.textContent="ยกเลิก"; b.classList.replace("danger","ghost"); } },4000); return; }
+  try{ await api("/api/member/void",{method:"POST",body:JSON.stringify({id:Number(b.dataset.void)})}); loadPoints(); }catch(err){ $("#ptMsg").textContent="⚠️ "+err.message; } };
+
+/* ---------- summary (owner) ---------- */
+let sumData=null;
+$("#month").onchange=loadSummary;
+$("#resetBtn").onclick=async()=>{
+  const t=$("#resetTxt").value.trim(); if(t!=="ล้างข้อมูล"){ $("#resetMsg").textContent="พิมพ์คำว่า ล้างข้อมูล ให้ตรงก่อนกดปุ่ม"; return; }
+  $("#resetBtn").disabled=true; $("#resetMsg").textContent="กำลังล้างข้อมูล…";
+  try{ const r=await (await api("/api/admin/reset",{method:"POST",body:JSON.stringify({confirm:t})})).json();
+    $("#resetTxt").value=""; $("#resetMsg").textContent=`ล้างเรียบร้อย ลบไป ${r.deleted} ออเดอร์ เริ่มนับออเดอร์ใหม่ได้เลย`; orders=[]; seen=null; render(); loadSummary(); }
+  catch(err){ $("#resetMsg").textContent="ไม่สำเร็จ: "+err.message; }
+  $("#resetBtn").disabled=false; };
+async function loadSummary(){
+  $("#sum").innerHTML=`<div class="empty">กำลังโหลด…</div>`;
+  try{ sumData=await (await api("/api/admin/summary?month="+$("#month").value)).json(); drawSummary(sumData); loadChat(); loadSheet(); }
+  catch(e){ $("#sum").innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+}
+function drawSummary(d){
+  const T=d.totals, avg=T.orders?Math.round(T.revenue/T.orders):0;
+  const [y,m]=d.month.split("-").map(Number), days=new Date(y,m,0).getDate();
+  const daily=[...Array(days)].map((_,i)=>{ const k=`${d.month}-${String(i+1).padStart(2,"0")}`; return d.byDay[k]||{orders:0,revenue:0}; });
+  const maxR=Math.max(1,...daily.map(x=>x.revenue)), maxH=Math.max(1,...d.byHour), maxI=Math.max(1,...d.topItems.map(x=>x.qty));
+  const hours=d.byHour.map((v,h)=>({h,v})).filter(x=>x.h>=6&&x.h<=21);
+  $("#sum").innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><div class="v">${baht(T.revenue)}</div><div class="l">ยอดขาย (ชำระแล้ว)</div></div>
+      <div class="kpi"><div class="v">${T.orders}</div><div class="l">ออเดอร์</div></div>
+      <div class="kpi"><div class="v">${T.cups}</div><div class="l">แก้ว</div></div>
+      <div class="kpi"><div class="v">${baht(avg)}</div><div class="l">เฉลี่ยต่อออเดอร์</div></div>
+      <div class="kpi"><div class="v">${baht(T.discount)}</div><div class="l">ส่วนลดพาร์ทเนอร์</div></div>
+      <div class="kpi"><div class="v">${T.unpaid} / ${T.cancelled}</div><div class="l">ค้างชำระ / ยกเลิก</div></div>
+    </div>
+    <div class="panel"><h2>ยอดขายรายวัน</h2>
+      <div class="bars">${daily.map((x,i)=>`<div style="height:${x.revenue/maxR*100}%" data-t="${i+1}: ${baht(x.revenue)} · ${x.orders} ออเดอร์"></div>`).join("")}</div>
+      <div class="axis">${daily.map((_,i)=>`<span>${(i+1)%5===0||i===0?i+1:""}</span>`).join("")}</div></div>
+    <div class="panel"><h2>เมนูขายดี</h2><div class="tbl"><table>
+      <tr><th>#</th><th>เมนู</th><th class="n">แก้ว</th><th class="n">ยอดขาย</th><th style="width:30%"></th></tr>
+      ${d.topItems.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td class="n">${x.qty}</td><td class="n">${baht(x.revenue)}</td><td><div class="hbar" style="width:${x.qty/maxI*100}%"></div></td></tr>`).join("")||`<tr><td colspan="5" class="sub">ยังไม่มีข้อมูล</td></tr>`}
+    </table></div></div>
+    <div class="panel"><h2>แยกตามกลุ่มลูกค้า</h2><div class="tbl"><table>
+      <tr><th>กลุ่ม</th><th class="n">ออเดอร์</th><th class="n">ยอดขาย</th><th class="n">ส่วนลด</th></tr>
+      ${Object.entries(d.byMode).map(([k,v])=>`<tr><td>${MODE[k]||esc(k)}</td><td class="n">${v.orders}</td><td class="n">${baht(v.revenue)}</td><td class="n">${baht(v.discount)}</td></tr>`).join("")||`<tr><td colspan="4" class="sub">ยังไม่มีข้อมูล</td></tr>`}
+    </table></div></div>
+    <div class="panel"><h2>ช่วงเวลาที่มีออเดอร์ (ชำระแล้ว)</h2>
+      <div class="bars" style="height:120px">${hours.map(x=>`<div style="height:${x.v/maxH*100}%" data-t="${x.h}:00 · ${x.v} ออเดอร์"></div>`).join("")}</div>
+      <div class="axis">${hours.map(x=>`<span>${x.h}</span>`).join("")}</div></div>`;
+}
+$("#csv").onclick=()=>{
+  if(!sumData) return;
+  const rows=[["เลขออเดอร์","วันเวลา","กลุ่ม","แก้ว","ยอดชำระ","ส่วนลด","สถานะ","รายการ"],...sumData.orders.map(o=>[o.no,new Date(o.created_at).toLocaleString("th-TH"),MODE[o.mode]||o.mode,o.cups,o.total,o.discount,(ST[o.status]||[o.status])[0],o.items])];
+  const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`onnie-orders-${sumData.month}.csv`; a.click();
+};
+
+/* ---------- ลูกค้า (เพิ่ม 1 ธ.ค. 2026) ---------- */
+let custs=[], custBy="last";
+const daysAgo=t=>Math.floor((Date.now()-t)/864e5);
+const agoTxt=t=>{const d=daysAgo(t); return d<=0?"วันนี้":d===1?"เมื่อวาน":d+" วันก่อน";};
+async function loadCustomers(){
+  $("#custList").innerHTML=`<div class="empty">กำลังโหลด…</div>`;
+  try{ custs=(await (await api("/api/admin/customers")).json()).customers||[]; drawCustomers(); }
+  catch(e){ $("#custList").innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+}
+function drawCustomers(){
+  const m0=new Date(bkkToday()+"T00:00:00+07:00"); m0.setDate(1);
+  const reg=custs.filter(c=>c.orders>=3).length, fresh=custs.filter(c=>c.first_at>=m0.getTime()).length, away=custs.filter(c=>daysAgo(c.last_at)>30).length;
+  $("#custKpi").innerHTML=`<div class="kpi"><div class="v">${custs.length}</div><div class="l">ลูกค้าที่เคยสั่ง</div></div>
+    <div class="kpi"><div class="v">${reg}</div><div class="l">ลูกค้าประจำ (สั่ง 3 ครั้งขึ้นไป)</div></div>
+    <div class="kpi"><div class="v">${fresh}</div><div class="l">ลูกค้าใหม่เดือนนี้</div></div>
+    <div class="kpi"><div class="v">${away}</div><div class="l">หายไปเกิน 30 วัน</div></div>`;
+  const S=[["last","สั่งล่าสุด"],["orders","สั่งบ่อย"],["total","ยอดสูงสุด"],["away","หายไปนาน"]];
+  $("#custSort").innerHTML=S.map(([k,l])=>`<button class="chip" data-cs="${k}" aria-pressed="${custBy===k}">${l}</button>`).join("");
+  const q=$("#custFind").value.trim().toLowerCase();
+  let list=custs.filter(c=>!q||(c.name||"").toLowerCase().includes(q)||(c.member||"").includes(q));
+  const f={last:(a,b)=>b.last_at-a.last_at,orders:(a,b)=>b.orders-a.orders||b.total-a.total,total:(a,b)=>b.total-a.total,away:(a,b)=>a.last_at-b.last_at}[custBy];
+  list=list.slice().sort(f);
+  $("#custList").innerHTML=list.length?`<table><tr><th>ลูกค้า</th><th class="n">ครั้ง</th><th class="n">แก้ว</th><th class="n">ยอดรวม</th><th>สั่งล่าสุด</th></tr>
+    ${list.map(c=>`<tr><td>${esc(c.name||"(ไม่มีชื่อ)")}${c.member?`<span class="ctag">สมาชิก ${esc(c.member)}</span>`:""}${daysAgo(c.last_at)>30?`<span class="ctag away">หายไป</span>`:""}</td><td class="n">${c.orders}</td><td class="n">${c.cups}</td><td class="n">${baht(c.total)}</td><td>${agoTxt(c.last_at)}</td></tr>`).join("")}</table>`
+    :`<div class="empty">ไม่พบลูกค้า</div>`;
+}
+$("#custFind").oninput=drawCustomers;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cs]"); if(b){ custBy=b.dataset.cs; drawCustomers(); }});
+
+/* ---------- ช่วงเวลาที่ลูกค้าทักแชต ---------- */
+async function loadChat(){
+  try{
+    const d=await (await api("/api/admin/chatstats?month="+$("#month").value)).json();
+    const hours=d.byHour.map((v,h)=>({h,v})).filter(x=>x.h>=6&&x.h<=22), mx=Math.max(1,...hours.map(x=>x.v));
+    const top=hours.slice().sort((a,b)=>b.v-a.v)[0];
+    $("#chatsum").innerHTML=`<div class="panel"><h2>ช่วงเวลาที่ลูกค้าทักแชต LINE</h2>
+      <div class="sub" style="margin-bottom:8px">${d.total?`เดือนนี้ทัก ${d.total.toLocaleString("th-TH")} ข้อความ จาก ${d.people} คน · ทักเยอะสุดช่วง ${top.h}:00–${top.h+1}:00 น.`:"ยังไม่มีข้อมูล ระบบเริ่มจดตั้งแต่ 1 ธ.ค. 2026"}</div>
+      <div class="bars chat" style="height:120px">${hours.map(x=>`<div style="height:${x.v/mx*100}%" data-t="${x.h}:00 · ${x.v} ข้อความ"></div>`).join("")}</div>
+      <div class="axis">${hours.map(x=>`<span>${x.h}</span>`).join("")}</div></div>`;
+  }catch(e){ $("#chatsum").innerHTML=""; }
+}
+
+/* ---------- Google Sheets ---------- */
+async function loadSheet(){
+  try{
+    const d=await (await api("/api/admin/sheets/status")).json();
+    $("#sheetBox").innerHTML=d.connected
+      ?`<span class="ctag" style="margin:0">เชื่อมแล้ว · ออเดอร์ที่ได้รับเงินจะเด้งลง Sheets เอง</span>${d.sheetUrl?`<a class="btn ghost" href="${esc(d.sheetUrl)}" target="_blank" rel="noopener">เปิด Google Sheets</a>`:""}<button class="btn ghost" id="resync">ส่งข้อมูลทั้งหมดลง Sheets อีกครั้ง</button>`
+      :`<span class="sub">ยังไม่ได้เชื่อม Google Sheets (บริการเสริม)</span>`;
+  }catch(e){ $("#sheetBox").innerHTML=`<span class="sub">${esc(e.message)}</span>`; }
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("#resync"); if(!b) return;
+  b.disabled=true; b.textContent="กำลังส่ง…"; $("#sheetMsg").textContent="";
+  try{ const r=await (await api("/api/admin/sheets/resync",{method:"POST",body:"{}"})).json(); $("#sheetMsg").textContent=`ส่งแล้ว ${r.sent} ออเดอร์ (ออเดอร์ที่มีอยู่แล้วจะไม่ซ้ำ)`; }
+  catch(err){ $("#sheetMsg").textContent="ไม่สำเร็จ: "+err.message; }
+  b.disabled=false; b.textContent="ส่งข้อมูลทั้งหมดลง Sheets อีกครั้ง";
+});
+
+if(key) login(); else $("#login").hidden=false;
+</script>
+</body>
+</html>
