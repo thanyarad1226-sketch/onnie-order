@@ -186,7 +186,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const baht=n=>"฿"+Number(n||0).toLocaleString("th-TH");
 const bkkToday=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 const ST={pending:["รอชำระ","var(--pending)"],slip:["ได้รับสลิป","var(--slip)"],paid:["ชำระแล้ว · กำลังทำ","var(--paid)"],ready:["พร้อมรับ · รอลูกค้ามาถึง","#B98CFF"],done:["เสร็จแล้ว","var(--done)"],cancelled:["ยกเลิก","var(--bad)"]};
-const MODE={general:"ลูกค้าทั่วไป",pickup:"🚗 รับหน้าร้าน",member:"สมาชิก"};
+const MODE={general:"ลูกค้าทั่วไป",menu:"ลูกค้า",best:"ลูกค้า",pickup:"🚗 รับหน้าร้าน",member:"สมาชิก"};
 let key="", role="", orders=[], filter="active", seen=null, soundOn=false, audioCtx=null, slipUrls={}, timer=null;
 try{ key=localStorage.getItem("onnieAdminKey")||""; const n=localStorage.getItem("onnieNotify"); if(n!==null) $("#notify").checked=n==="1"; }catch(e){}
 
@@ -271,9 +271,9 @@ function card(o,isNew){
   const delBtn=role==="owner"?`<button class="btn ghost del" data-del="${o.no}">🗑 ลบออเดอร์</button>`:"";
   return `<article class="card${isNew?" new":""}${o.arrived_at&&["paid","ready"].includes(o.status)?" here":""}" style="--st:${col}">
     <div class="top"><div><div class="no">#${esc(o.no)}</div><div class="time">${t} · ${esc(o.display_name||"ลูกค้า")}</div></div><div class="total">${baht(o.total)}</div></div>
-    <div class="who"><span class="badge st">${stl}</span><span class="badge">${MODE[o.mode]||esc(o.mode)}</span>${o.mode==="pickup"?"":`<span class="badge">${o.method==="delivery"?"🛵 ส่งถึงที่":"🏪 รับที่ร้าน"}</span>`}<span class="badge">${o.cups} แก้ว</span></div>
+    <div class="who"><span class="badge st">${stl}</span><span class="badge">${MODE[o.mode]||esc(o.mode)}</span>${o.mode==="pickup"?"":`<span class="badge">${o.method==="delivery"?"🛵 ส่งถึงสำนักงาน":"🏪 มารับที่ร้าน"}</span>`}<span class="badge">${o.cups} แก้ว</span></div>
     ${o.arrived_at&&["paid","ready"].includes(o.status)?`<div class="arrived">🚗 ลูกค้ามาถึงหน้าร้านแล้ว · ${new Date(o.arrived_at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น.${o.info&&o.info.car?`<br><b>${esc(o.info.car)}</b>`:""}</div>`:o.status==="ready"?`<div class="sub">ส่งปุ่ม "มาถึงแล้ว" ให้ลูกค้าแล้ว · รอลูกค้ามาถึง</div>`:""}
-    ${info?`<div class="deliver">${o.method==="delivery"?"ส่งที่: ":o.mode==="pickup"?"ผู้รับ: ":"ข้อมูลสิทธิ์: "}<b>${esc(info)}</b></div>`:""}
+    ${info?`<div class="deliver">${o.method==="delivery"?"ส่งที่: ":"ผู้รับ: "}<b>${esc(info)}</b></div>`:""}
     <ul class="items">${o.lines.map(l=>`<li><span>${esc(l.name)} x${l.qty}<small>${esc((l.opts||[]).join(" · "))}</small></span><span>${baht(l.unit*l.qty)}</span></li>`).join("")}
       ${o.free?`<li class="free"><span>อเมริกาโน่ แถมฟรี x1<small>${esc(o.free.join(" · "))}</small></span><span>฿0</span></li>`:""}
       ${o.discount?`<li><span>ส่วนลด</span><span>−${baht(o.discount)}</span></li>`:""}</ul>
