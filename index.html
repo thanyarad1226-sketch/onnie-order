@@ -209,7 +209,8 @@ const CONFIG = {
   freeAt: 999,
   freeItem: "",
   howto: {},             // วิดีโอวิธีสั่ง (ยังไม่มี)
-  columns: 3             // จำนวนเมนูต่อแถว (2, 3 หรือ 4)
+  columns: 3,            // จำนวนเมนูต่อแถว (2, 3 หรือ 4)
+  oaId: "@135tgutu"      // LINE OA ของร้าน (ใช้ปุ่มขอ QR สำรอง)
 };
 const SWEET = ["100%","50%","25%","ไม่หวาน"];
 const swOpt = x => x==="ไม่หวาน" ? "ไม่หวาน" : "หวาน "+x;   // ข้อความที่ส่งไปใบสั่ง
@@ -577,12 +578,15 @@ function previewBubble(o){
     ${o.pk?o.pk.fields.filter(f=>(o.info[f.id]||"").trim()).map(f=>`<div>${f.label.replace(/ \(ถ้ามี\)/,"")}: ${o.info[f.id].replace(/[<>&]/g,"")}</div>`).join(""):""}
     ${(o.info.note||"").trim()?`<div class="g">หมายเหตุ: ${o.info.note.trim()}</div>`:""}</div></div>`;
 }
+/* ขอสิทธิ์ส่งข้อความในแชต ถ้าลูกค้ายังไม่เคยอนุญาต */
+async function ensureSend(){ try{ if(!liff.permission) return; const p=await liff.permission.query("chat_message.write"); if(p.state==="prompt") await liff.permission.requestAll(); }catch(e){} }
 async function send(){
   const o=orderData();
   if(liffReady && liff.isInClient()){
     const btn=$("#sendBtn"); if(btn){ btn.disabled=true; btn.textContent="กำลังส่งออเดอร์…"; }
+    await ensureSend();
+    let txt=null;
     try{
-      let txt=null;
       if(CONFIG.api && !CONFIG.api.startsWith("__")){
         const r=await fetch(CONFIG.api+"/api/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
           accessToken:liff.getAccessToken(), mode, method:o.method, note:o.info.note||"", free:o.free,
@@ -595,7 +599,14 @@ async function send(){
       }
       await liff.sendMessages(txt?[flexOf(o),txt]:[flexOf(o)]);
       cart=[]; info={}; freeSw=null; clearCart(); liff.closeWindow(); return;
-    }catch(err){ openSheet(`<h2>ส่งคำสั่งซื้อไม่สำเร็จ</h2><div class="note">${err.message||err}</div><div class="note">ลองกดสั่งอีกครั้ง หรือปิดหน้านี้แล้วเปิดใหม่จากเมนูในแชต อรนี่คอฟฟี ขนส่ง</div><button class="primary" id="retryBtn">กลับไปที่ตะกร้า</button>`);
+    }catch(err){
+      if(o.no){ /* ออเดอร์เข้าร้านแล้ว แต่ส่งข้อความเข้าแชตไม่ได้ → ให้ลูกค้ากดส่งเลขออเดอร์เอง ร้านจะตอบ QR */
+        cart=[]; info={}; freeSw=null; clearCart(); render();
+        const msg=encodeURIComponent(`#${o.no} ขอ QR ชำระเงิน`);
+        openSheet(`<h2>รับออเดอร์ #${o.no} แล้ว ✅</h2><div class="note">ยอดชำระ ${baht(o.t.total)}<br>กดปุ่มด้านล่าง แล้วกด <b>ส่ง</b> ในแชต ร้านจะส่ง QR ชำระเงินให้ทันที</div><a class="primary" href="https://line.me/R/oaMessage/${CONFIG.oaId}/?${msg}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">💬 ขอ QR ชำระเงินในแชต</a>`);
+        return;
+      }
+      openSheet(`<h2>ส่งคำสั่งซื้อไม่สำเร็จ</h2><div class="note">${err.message||err}</div><div class="note">ลองกดสั่งอีกครั้ง หรือปิดหน้านี้แล้วเปิดใหม่จากเมนูในแชต อรนี่คอฟฟี ขนส่ง</div><button class="primary" id="retryBtn">กลับไปที่ตะกร้า</button>`);
       $("#sheetIn").onclick=e=>{ if(e.target.id==="retryBtn") cartSheet(); }; return; }
   }
   openSheet(`<h2>ตัวอย่างข้อความที่จะส่งเข้าแชต</h2>
