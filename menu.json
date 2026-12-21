@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:31:11.963Z",
+ "updated": "2026-12-21T03:31:59.425Z",
  "cats": [
   {
    "id": "americano",
@@ -350,10 +350,13 @@
     "iced",
     "blend"
    ],
-   "image": "matcha-latte.jpg",
+   "image": "matcha-latte-mxwpxwip.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "strawberry-matcha",
