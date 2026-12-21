@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:18:34.168Z",
+ "updated": "2026-12-21T03:19:49.225Z",
  "cats": [
   {
    "id": "americano",
@@ -164,10 +164,13 @@
     "hot",
     "iced"
    ],
-   "image": "honey-lime-americano.jpg",
+   "image": "honey-lime-americano-mxwpi8s9.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "orange-americano",
