@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:34:30.019Z",
+ "updated": "2026-12-21T04:04:51.170Z",
  "cats": [
   {
    "id": "americano",
@@ -118,6 +118,10 @@
      10
     ]
    ]
+  },
+  {
+   "id": "cmxwr341d",
+   "name": "ผลไม้สด"
   }
  ],
  "items": [
@@ -745,6 +749,20 @@
    "price": 45,
    "image": "mmxwpzp2c-mxwq14gp.jpg",
    "best": true,
+   "milk": false,
+   "soldout": false,
+   "hidden": false,
+   "desc": "",
+   "was": 0
+  },
+  {
+   "id": "mmxwr1ev5",
+   "cat": "milkcoffee",
+   "name": "น้ำมะพร้าวสด",
+   "en": "",
+   "price": 60,
+   "image": "mmxwr1ev5-mxwr453d.jpg",
+   "best": false,
    "milk": false,
    "soldout": false,
    "hidden": false,
