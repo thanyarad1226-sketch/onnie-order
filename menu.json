@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:19:49.225Z",
+ "updated": "2026-12-21T03:23:03.451Z",
  "cats": [
   {
    "id": "americano",
@@ -182,10 +182,13 @@
     "hot",
     "iced"
    ],
-   "image": "orange-americano.jpg",
+   "image": "orange-americano-mxwpmesf.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "coconut-americano",
