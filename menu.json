@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:30:31.693Z",
+ "updated": "2026-12-21T03:31:11.963Z",
  "cats": [
   {
    "id": "americano",
@@ -267,10 +267,13 @@
     "iced",
     "blend"
    ],
-   "image": "mocha.jpg",
+   "image": "mocha-mxwpwvvd.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "caramel-macchiato",
