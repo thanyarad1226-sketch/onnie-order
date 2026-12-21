@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:31:59.425Z",
+ "updated": "2026-12-21T03:32:28.883Z",
  "cats": [
   {
    "id": "americano",
@@ -411,16 +411,19 @@
    "cat": "tea",
    "name": "ชาเขียว",
    "en": "Green Tea",
-   "price": 40,
+   "price": 45,
    "temps": [
     "hot",
     "iced",
     "blend"
    ],
-   "image": "green-tea.jpg",
+   "image": "green-tea-mxwpyj47.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "jasmine-tea",
