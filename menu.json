@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:14:35.930Z",
+ "updated": "2026-12-24T03:15:08.206Z",
  "cats": [
   {
    "id": "americano",
@@ -459,10 +459,13 @@
     "iced",
     "blend"
    ],
-   "image": "lemon-tea.jpg",
+   "image": "lemon-tea-my0znruv.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "tea-cocoa",
