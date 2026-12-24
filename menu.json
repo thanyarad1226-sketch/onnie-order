@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:44:46.014Z",
+ "updated": "2026-12-24T03:14:35.930Z",
  "cats": [
   {
    "id": "americano",
@@ -220,10 +220,13 @@
     "iced",
     "blend"
    ],
-   "image": "espresso.jpg",
+   "image": "espresso-my0zn2q5.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "latte",
