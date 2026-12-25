@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:16:26.765Z",
+ "updated": "2026-12-25T05:17:04.669Z",
  "cats": [
   {
    "id": "americano",
@@ -395,10 +395,13 @@
     "iced",
     "blend"
    ],
-   "image": "coconut-matcha.jpg",
+   "image": "coconut-matcha-my2jgfst.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "thai-tea",
