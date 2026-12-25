@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:15:08.206Z",
+ "updated": "2026-12-25T05:16:26.765Z",
  "cats": [
   {
    "id": "americano",
@@ -204,10 +204,13 @@
     "hot",
     "iced"
    ],
-   "image": "coconut-americano.jpg",
+   "image": "coconut-americano-my2jfmym.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "espresso",
