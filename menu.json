@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:21:31.351Z",
+ "updated": "2026-12-25T05:22:56.420Z",
  "cats": [
   {
    "id": "americano",
@@ -414,10 +414,13 @@
     "iced",
     "blend"
    ],
-   "image": "thai-tea.jpg",
+   "image": "thai-tea-my2jnz40.jpg",
    "best": false,
    "soldout": false,
-   "hidden": false
+   "hidden": false,
+   "desc": "ชาเหนือเบลนชาใต้ เข้มถึงใจ",
+   "was": 0,
+   "milk": false
   },
   {
    "id": "green-tea",
