@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:17:04.669Z",
+ "updated": "2026-12-25T05:17:50.387Z",
  "cats": [
   {
    "id": "americano",
@@ -399,7 +399,7 @@
    "best": false,
    "soldout": false,
    "hidden": false,
-   "desc": "",
+   "desc": "ทางร้านใช้น้ำมะพร้าวสดทุกเมนู",
    "was": 0,
    "milk": false
   },
